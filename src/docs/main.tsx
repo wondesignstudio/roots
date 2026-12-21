@@ -1,3 +1,4 @@
+import { MetricStates } from "./MetricStates";
 import { InlineExample } from "../kit/preview";
 import {
   useState,
@@ -586,6 +587,7 @@ function Detail({ i }: { i: Item }) {
                 </div>
               )}
               <p>{i.avoid}</p>
+              <MetricStates name={i.name} />
               {i.reference && (
                 <p className="ref-name">Montage · {i.reference}</p>
               )}

@@ -8,7 +8,7 @@ Install the versioned package in the target React project and import @roots/ui/s
 
 
 
-npm install https://wondesignstudio.github.io/roots/roots-ui-7976227ab00abb7c.tgz
+npm install https://wondesignstudio.github.io/roots/roots-ui-fd610e2e60be31a5.tgz
 
 
 

@@ -1477,3 +1477,56 @@ dialog::backdrop {
   max-height: 180px;
   overflow: auto;
 }
+.metric-specimens {
+  display: grid;
+  background: var(--roots-subtle);
+  padding: var(--roots-space-24);
+  border-radius: var(--roots-radius-16);
+  gap: var(--roots-space-24);
+}
+.metric-specimens > div {
+  display: grid;
+  gap: var(--roots-space-16);
+  min-width: 0;
+  font-size: var(--roots-font-14);
+  line-height: var(--roots-height-20);
+  font-weight: var(--roots-weight-500);
+}
+.metric-specimens [data-specimen] {
+  width: 100%;
+  max-width: var(--roots-layout-preview);
+  justify-self: center;
+}
+.metric-specimens [inert] {
+  pointer-events: none;
+}
+.metric-specimens[data-family="MapMarker"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--roots-space-32) var(--roots-space-16);
+  padding-block: var(--roots-space-32);
+  text-align: center;
+}
+.metric-specimens[data-family="GoogleSignInButton"] > div {
+  grid-template-columns: minmax(100px, 1fr) minmax(
+      0,
+      var(--roots-layout-preview)
+    );
+  align-items: center;
+}
+.metric-specimens[data-family="GoogleSignInButton"]
+  [data-specimen="Loading"]
+  .roots-google-progress {
+  animation: none;
+  transform: scaleX(50%);
+}
+@media (max-width: 760px) {
+  .metric-specimens[data-family="MapMarker"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metric-specimens[data-family="GoogleSignInButton"] > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .metric-specimens {
+    padding-inline: var(--roots-space-16);
+  }
+}

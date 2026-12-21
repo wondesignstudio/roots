@@ -131,6 +131,11 @@ try {
           );
         };
         await visit("MapMarker");
+        assert.equal(
+          await p.locator(".metric-specimens [data-specimen]").count(),
+          8,
+        );
+        await fits();
         for (const count of ["2", "12", "999"]) {
           await p.selectOption("#ctl-markerCount", count);
           assert.equal(
@@ -149,6 +154,11 @@ try {
             .evaluate((el) => el === document.activeElement),
         );
         await visit("BarChart");
+        assert.equal(
+          await p.locator(".metric-specimens [data-specimen]").count(),
+          3,
+        );
+        await fits();
         await p.selectOption("#ctl-days", "28");
         assert.equal(
           await p.locator(".play .roots-bars-values li").count(),
@@ -159,6 +169,11 @@ try {
         await p.locator(".play .roots-bars-compare").waitFor();
         await fits();
         await visit("GoogleSignInButton");
+        assert.equal(
+          await p.locator(".metric-specimens [data-specimen]").count(),
+          6,
+        );
+        await fits();
         await p.locator("#ctl-loading").press("Space");
         await p.locator(".play .roots-google:disabled").waitFor();
         await p.locator("#ctl-loading").press("Space");

@@ -67,6 +67,8 @@
 .roots-marker[aria-pressed="true"] .roots-marker-check {
   display: grid;
 }
+[data-specimen$="-Focus"] .roots-marker,
+[data-specimen="Focus"] .roots-google,
 .roots-marker:focus-visible,
 .roots-google:focus-visible {
   outline: var(--roots-stroke-4) solid var(--roots-ink);
@@ -228,6 +230,7 @@
 .roots-google > span:nth-child(2) {
   grid-column: 3;
 }
+[data-specimen="Hover"] .roots-google,
 .roots-google:enabled:hover {
   background-color: color-mix(
     in srgb,
@@ -235,6 +238,7 @@
     var(--roots-google-background)
   );
 }
+[data-specimen="Pressed"] .roots-google,
 .roots-google:enabled:active {
   background-color: color-mix(
     in srgb,
