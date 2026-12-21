@@ -131,6 +131,25 @@ try {
   await p.waitForSelector("h1");
   assert.match(await p.locator(".logo").innerText(), /Roots/);
   assert.equal(await p.getByLabel("브랜드 색상").count(), 0);
+  for (const mode of ["dark", "light"]) {
+    const logo = await p.locator(".logo svg").evaluate((mark, m) => {
+      const root = document.documentElement,
+        previous = root.getAttribute("data-roots-theme");
+      root.setAttribute("data-roots-theme", m);
+      const result = [
+        getComputedStyle(mark).filter,
+        getComputedStyle(mark.querySelector("rect")).fill,
+        getComputedStyle(mark.querySelector("path")).stroke,
+        getComputedStyle(root).color,
+        getComputedStyle(root).backgroundColor,
+      ];
+      if (previous === null) root.removeAttribute("data-roots-theme");
+      else root.setAttribute("data-roots-theme", previous);
+      return result;
+    }, mode);
+    assert.deepEqual(logo.slice(0, 3), ["none", logo[3], logo[4]]);
+    assert.ok(!logo.includes("rgb(0, 0, 0)"));
+  }
   await p.evaluate(() => document.fonts.ready);
   await p.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
   const routes = [

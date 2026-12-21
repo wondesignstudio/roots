@@ -1161,7 +1161,22 @@ function App() {
           <Menu />
         </Button>
         <a className="logo" href="#/components">
-          <img src="./mark.svg" alt="" />
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 32 32"
+            width="32"
+            height="32"
+            fill="none"
+          >
+            <rect width="32" height="32" rx="9" fill="currentColor" />
+            <path
+              d="M10 24V8h7a5 5 0 0 1 0 10h-7m7 0 6 6m-13-6-5 5m11-5v7"
+              stroke="var(--roots-canvas)"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
           Roots <small>v{version}</small>
         </a>
         <nav aria-label="주 메뉴">

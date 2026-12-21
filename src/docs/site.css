@@ -100,12 +100,9 @@ main:focus {
   line-height: var(--roots-height-32);
   color: var(--roots-ink);
 }
-.logo img {
+.logo svg {
   width: 32px;
   height: var(--roots-control-small);
-}
-[data-roots-theme="dark"] .logo img {
-  filter: invert(100%);
 }
 html {
   accent-color: var(--roots-action);
@@ -860,7 +857,7 @@ dialog::backdrop {
     gap: var(--roots-space-4);
     padding: 0;
   }
-  .logo img {
+  .logo svg {
     width: 32px;
   }
   [data-ui="open-search"].roots-btn {
