@@ -1,6 +1,6 @@
 # CoachMark · 단계별 안내
 
-Roots 0.10.1 · Organisms · Roots
+Roots 0.10.2 · Organisms · Roots
 
 안내할 대상을 순서대로 강조하고 사용 방법을 설명합니다. targets에 실제 요소를 같은 순서로 전달하세요. onFinish에서 완료 여부를 저장하면 다시 표시할지 정할 수 있습니다.
 

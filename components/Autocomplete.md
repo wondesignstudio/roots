@@ -1,6 +1,6 @@
 # Autocomplete · 자동완성
 
-Roots 0.10.1 · Molecules · Presentation
+Roots 0.10.2 · Molecules · Presentation
 
 입력한 값과 일치하는 선택지를 제안합니다. 후보가 없을 때 안내 문구를 제공합니다.
 

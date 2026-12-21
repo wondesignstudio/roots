@@ -1,6 +1,6 @@
 # BottomNavigation · 하단 내비게이션
 
-Roots 0.10.1 · Organisms · Navigations
+Roots 0.10.2 · Organisms · Navigations
 
 모바일의 주요 목적지를 전환합니다. 자주 찾는 세 가지에서 다섯 가지 화면에 연결하세요.
 

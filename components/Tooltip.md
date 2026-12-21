@@ -1,6 +1,6 @@
 # Tooltip · 툴팁
 
-Roots 0.10.1 · Molecules · Presentation
+Roots 0.10.2 · Molecules · Presentation
 
 마우스나 키보드로 접근할 때 짧은 설명을 제공합니다. 버튼의 이름을 보충하는 문장을 넣으세요.
 

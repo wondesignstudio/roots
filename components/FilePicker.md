@@ -1,6 +1,6 @@
 # FilePicker · 파일 선택
 
-Roots 0.10.1 · Molecules · Roots
+Roots 0.10.2 · Molecules · Roots
 
 기기의 파일을 선택하고 선택을 취소합니다. 여러 파일을 고르려면 다중 선택을 켜세요. 선택한 파일은 이 예제에서 전송하지 않습니다.
 

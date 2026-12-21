@@ -1,6 +1,6 @@
 # DatePicker · 날짜 선택
 
-Roots 0.10.1 · Atoms · Selection And Input
+Roots 0.10.2 · Atoms · Selection And Input
 
 기기의 날짜 선택기로 날짜를 입력합니다. 값은 YYYY-MM-DD 형식입니다. min과 max로 기간을 제한하세요.
 
