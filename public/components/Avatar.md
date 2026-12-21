@@ -1,6 +1,6 @@
 # Avatar · 아바타
 
-Roots 0.10.0 · Atoms · Contents
+Roots 0.10.1 · Atoms · Contents
 
 이름의 첫 글자로 사용자를 식별합니다. 명단에서 이름과 함께 사용하세요.
 

@@ -1,6 +1,6 @@
 # MapMarker · 지도 핀과 묶음
 
-Roots 0.10.0 · Molecules · Roots
+Roots 0.10.1 · Molecules · Roots
 
 장소 하나는 핀으로, 모여 있는 장소는 숫자로 표시합니다. 핀은 onPreview, 묶음은 onZoom을 호출합니다. atMaxZoom에서는 onList로 같은 위치의 목록을 엽니다. 좌표와 확대 수준은 지도에서 관리하세요.
 

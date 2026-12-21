@@ -1,6 +1,6 @@
 # SettingRow · 설정 행
 
-Roots 0.10.0 · Molecules · Roots
+Roots 0.10.1 · Molecules · Roots
 
 한 설정의 의미와 스위치를 묶습니다. 한 줄에 하나의 설정만 배치하세요.
 

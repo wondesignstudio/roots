@@ -222,7 +222,7 @@
   height: var(--roots-control-large);
   border: 0;
   background: var(--roots-surface);
-  box-shadow: inset 0 0 0 var(--roots-stroke-1) var(--roots-edge);
+  box-shadow: inset 0 0 0 var(--roots-stroke-1) var(--roots-line);
   appearance: none;
   border-radius: var(--roots-radius-12);
   padding: var(--roots-space-12) var(--roots-space-16);
@@ -671,5 +671,20 @@
 @media (max-width: 700px), (pointer: coarse) {
   .roots-text[data-compact="true"] {
     font-size: var(--roots-font-16);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .roots-text:not(:focus):not([aria-invalid="true"]) {
+    box-shadow: inset 0 0 0 var(--roots-stroke-1) var(--roots-ink);
+  }
+}
+@media (forced-colors: active) {
+  .roots-text:not(:focus) {
+    outline: var(--roots-stroke-1) solid CanvasText;
+    outline-offset: 0;
+  }
+  .roots-text[aria-invalid="true"] {
+    border: var(--roots-stroke-2) dashed CanvasText;
   }
 }

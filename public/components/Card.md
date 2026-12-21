@@ -1,6 +1,6 @@
 # Card · 카드
 
-Roots 0.10.0 · Molecules · Contents
+Roots 0.10.1 · Molecules · Contents
 
 하나의 콘텐츠를 이미지와 설명으로 소개합니다. src와 alt를 지정하고 상세 이동은 href로 연결하세요.
 

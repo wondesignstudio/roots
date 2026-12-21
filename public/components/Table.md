@@ -1,6 +1,6 @@
 # Table · 데이터 표
 
-Roots 0.10.0 · Organisms · Contents
+Roots 0.10.1 · Organisms · Contents
 
 여러 행의 값을 같은 기준으로 비교합니다. 열 이름을 눌러 정렬 순서를 바꿉니다.
 

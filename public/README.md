@@ -8,7 +8,11 @@
 
 > https://raw.githubusercontent.com/wondesignstudio/roots/main/public/llms-full.txt 를 읽고 Roots로 알림 설정 화면을 만들어 줘. 기존 브랜드를 유지하고 SettingsPage 예제에서 시작해 줘. 모바일과 데스크톱에서 저장 실패와 재시도까지 확인해 줘.
 
-웹을 읽지 못하는 도구에는 [통합 TXT](public/llms-full.txt)를 첨부하세요. [전체 자료 ZIP](https://wondesignstudio.github.io/roots/roots-ai-0.10.0.zip)에는 예제, 규격, 원본 JSON과 사용 문서가 포함됩니다. 코드 도구에서는 [선택적 Roots 스킬](skills/roots/SKILL.md)을 사용할 수 있습니다.
+웹을 읽지 못하는 도구에는 [통합 TXT](public/llms-full.txt)를 첨부하세요. [전체 자료 ZIP](https://wondesignstudio.github.io/roots/roots-ai-0.10.1.zip)에는 예제, 규격, 원본 JSON과 사용 문서가 포함됩니다. 코드 도구에서는 [선택적 Roots 스킬](skills/roots/SKILL.md)을 사용할 수 있습니다.
+
+## v0.10.1 · 입력창 테두리
+
+검색창과 폼을 포함한 기본 입력창과 파일 선택 영역은 1px `line`을 사용합니다. 포커스는 2px `action`, 입력 오류는 2px `danger`로 표시합니다. 대비를 높인 환경에서는 기본 외곽선도 `ink`로 강조합니다. 라벨과 안내 문구를 함께 제공하세요.
 
 ## v0.10.0 · 지도, 차트, Google 로그인
 
@@ -29,10 +33,10 @@ ZIP의 `index.html`을 열어 동작을 확인하세요. 제품에는 `roots.css
 
 ## React에서 사용하기
 
-React 18.3 또는 19와 React DOM을 쓰는 ESM 프로젝트에서 실행하세요. 최신 검증본은 [AI 가이드의 React 설치](https://wondesignstudio.github.io/roots/#/guide) 또는 [registry.json](public/registry.json)의 `install` 명령으로 설치합니다. 파일 이름에 빌드 식별자가 들어가므로 기존 프로젝트의 설치 버전은 유지됩니다. 아래 명령은 v0.10.0 릴리스에 고정합니다.
+React 18.3 또는 19와 React DOM을 쓰는 ESM 프로젝트에서 실행하세요. 최신 검증본은 [AI 가이드의 React 설치](https://wondesignstudio.github.io/roots/#/guide) 또는 [registry.json](public/registry.json)의 `install` 명령으로 설치합니다. 파일 이름에 빌드 식별자가 들어가므로 기존 프로젝트의 설치 버전은 유지됩니다. 아래 명령은 v0.10.1 릴리스에 고정합니다.
 
 ```sh
-npm install https://github.com/wondesignstudio/roots/releases/download/v0.10.0/roots-ui-0.10.0.tgz
+npm install https://github.com/wondesignstudio/roots/releases/download/v0.10.1/roots-ui-0.10.1.tgz
 ```
 
 ```tsx

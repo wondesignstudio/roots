@@ -1,6 +1,6 @@
 # Snackbar · 스낵바
 
-Roots 0.10.0 · Molecules · Feedback
+Roots 0.10.1 · Molecules · Feedback
 
 작업 결과와 되돌릴 행동을 함께 제공합니다. 결과와 실행 취소를 한 줄로 연결하세요.
 

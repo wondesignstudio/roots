@@ -1,6 +1,6 @@
 # Loading · 로딩
 
-Roots 0.10.0 · Atoms · Loading
+Roots 0.10.1 · Atoms · Loading
 
 완료 시점을 모르는 작업의 대기를 알립니다. 실제 작업 중에만 노출하세요.
 

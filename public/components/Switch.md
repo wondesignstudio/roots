@@ -1,6 +1,6 @@
 # Switch · 스위치
 
-Roots 0.10.0 · Atoms · Selection And Input
+Roots 0.10.1 · Atoms · Selection And Input
 
 켜거나 끄는 두 상태를 전환합니다. 설정을 바꿨을 때 현재 값이 바로 보이도록 합니다.
 

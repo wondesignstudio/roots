@@ -954,7 +954,7 @@ body:has(.roots-dialog[open]) {
   justify-content: center;
   padding: var(--roots-space-12);
   min-height: var(--roots-control-large);
-  border: var(--roots-stroke-1) dashed var(--roots-edge);
+  border: var(--roots-stroke-1) dashed var(--roots-line);
   border-radius: var(--roots-radius-12);
   background: var(--roots-surface);
 }
@@ -1050,4 +1050,10 @@ a.roots-skip:focus {
 .roots-date-range [role="alert"] {
   color: var(--roots-danger);
   font-weight: var(--roots-weight-600);
+}
+
+@media (prefers-contrast: more) {
+  .roots-files label {
+    border-color: var(--roots-ink);
+  }
 }

@@ -1,6 +1,6 @@
 # PageCounter · 페이지 카운터
 
-Roots 0.10.0 · Atoms · Navigations
+Roots 0.10.1 · Atoms · Navigations
 
 전체 수와 현재 위치를 숫자로 표시합니다. 갤러리처럼 별도의 이동 수단이 있을 때 씁니다.
 

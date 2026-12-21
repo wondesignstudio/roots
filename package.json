@@ -1,6 +1,6 @@
 {
   "name": "@roots/ui",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "private": true,
   "type": "module",
   "exports": {
@@ -37,7 +37,7 @@
     "dev": "npm run generate && vite --host 127.0.0.1 --port 4178 --strictPort",
     "generate": "node scripts/generate.mjs && node scripts/examples.mjs && node scripts/ai.mjs",
     "build": "npm run generate && npm run check && tsc --noEmit && tsc -p tsconfig.lib.json && node scripts/pack.mjs && vite build --base ./",
-    "test": "node tests/qa.mjs && node tests/motion.mjs && node tests/patterns.mjs && node tests/touch.mjs && node tests/metrics.mjs",
+    "test": "node tests/qa.mjs && node tests/motion.mjs && node tests/patterns.mjs && node tests/touch.mjs && node tests/metrics.mjs && node tests/borders.mjs",
     "prepack": "npm run build",
     "format": "prettier --write src scripts \"tests/*.mjs\" package.json \"tsconfig*.json\" index.html",
     "check": "node scripts/guard.mjs src && node tests/policy.mjs",
