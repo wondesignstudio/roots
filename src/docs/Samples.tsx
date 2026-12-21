@@ -1,5 +1,6 @@
 import { type ReactNode, type ComponentType } from "react";
 import {
+  ChartColumn,
   PanelLeft,
   Menu,
   CalendarDays,
@@ -40,7 +41,16 @@ function ExtraSample({ name }: { name: string }) {
   const El = Kit[name as keyof typeof Kit] as ComponentType<
     Record<string, unknown>
   >;
+  if (name === "MapMarker")
+    return (
+      <Kit.Stack direction="row" gap={8}>
+        <Kit.MapMarker kind="pin" name="중앙 수영장" />
+        <Kit.MapMarker kind="cluster" count={12} />
+      </Kit.Stack>
+    );
+  if (name === "GoogleSignInButton") return <Kit.GoogleSignInButton />;
   const miniatures = {
+    BarChart: [ChartColumn, "일별 방문", "7일 · 28일"],
     SideNavigation: [PanelLeft, "기본 요소", "버튼 · 스위치"],
     WebHeader: [Menu, "Roots", "기본 요소  ›"],
     Calendar: [CalendarDays, "12월", "20   21   22"],

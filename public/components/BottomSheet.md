@@ -1,6 +1,6 @@
 # BottomSheet · 바텀 시트
 
-Roots 0.9.0 · Organisms · Presentation
+Roots 0.10.0 · Organisms · Presentation
 
 화면 아래에서 보조 작업을 엽니다. children에 관련 설정이나 선택지를 넣으세요.
 

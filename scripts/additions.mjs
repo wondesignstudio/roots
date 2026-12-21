@@ -922,4 +922,44 @@ add(
   "표 머리글에 정렬 방향을 표시합니다. Esc로 편집을 취소하고 기존 행으로 돌아갑니다.",
   ["Pagination", "Button", "Checkbox", "TextField", "IconButton"],
 );
+add(
+  "metrics",
+  "MapMarker",
+  m,
+  "지도 핀과 묶음",
+  { markerCount: 12, atMaxZoom: false, selected: false },
+  { markerCount: [2, 12, 128, 999], atMaxZoom: true, selected: true },
+  "장소 하나는 핀으로, 모여 있는 장소는 숫자로 표시합니다.",
+  "핀은 onPreview, 묶음은 onZoom을 호출합니다. atMaxZoom에서는 onList로 같은 위치의 목록을 엽니다. 좌표와 확대 수준은 지도에서 관리하세요.",
+  "표시 숫자와 실제 목록 개수를 일치시키세요. 지도 아이콘 자체에 키보드 초점을 중복 지정하지 마세요.",
+  "시설명이나 ‘12곳 보기’로 읽습니다. 닫을 때 전달받은 버튼이나 ref에 focus()를 호출하세요.",
+);
+add(
+  "metrics",
+  "BarChart",
+  m,
+  "막대 차트",
+  { chartMode: "일별 세로", days: 7, metric: "방문" },
+  {
+    chartMode: ["일별 세로", "항목별 가로"],
+    days: [7, 28],
+    metric: ["방문", "조회"],
+  },
+  "날짜별 추이와 항목별 비율을 비교합니다.",
+  "세로 막대 아래에 모든 날짜의 값을 표시합니다. 가로 막대는 분자와 분모를 함께 보여 줍니다. 기간 전환과 집계는 제품에서 처리하세요.",
+  "실제 0과 수집 전(pending), 누락(null)을 구분하세요. 분모가 없거나 0이면 비율은 —입니다.",
+  "날짜와 실제 수치를 목록으로 읽습니다. 오늘은 문구로도 표시하고 긴 항목명은 줄을 바꿉니다.",
+);
+add(
+  "metrics",
+  "GoogleSignInButton",
+  a,
+  "Google 로그인 버튼",
+  { loading: false, disabled: false, loginResult: "취소" },
+  { loading: true, disabled: true, loginResult: ["취소", "실패", "성공"] },
+  "Google 계정으로 서비스를 계속 이용합니다.",
+  "인증은 onClick에서 시작하고 요청 중에는 loading을 켜세요. 취소·실패 시 finally에서 해제하세요. 예제는 실제 계정에 연결하지 않습니다.",
+  "Google 다색 G와 흰색 배경, 테두리, 로고 간격은 제품 테마로 변경하지 마세요.",
+  "키보드로 실행할 수 있습니다. 연결 중 aria-busy와 disabled가 적용되며 결과는 제품의 상태 문구로 안내하세요.",
+);
 export default rows;

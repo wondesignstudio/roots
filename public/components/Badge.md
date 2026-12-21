@@ -1,6 +1,6 @@
 # Badge · 배지
 
-Roots 0.9.0 · Atoms · Contents
+Roots 0.10.0 · Atoms · Contents
 
 짧은 문구로 항목의 상태를 표시합니다. 목록이나 제목 바로 옆에서 진행 단계를 알려 주세요.
 

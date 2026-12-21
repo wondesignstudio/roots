@@ -36,6 +36,7 @@ import "../../public/tokens.css";
 import "../kit/style.css";
 import "../kit/patterns.css";
 import "../kit/extras.css";
+import "../kit/metrics.css";
 import { SideNavigation } from "../kit";
 import "./site.css";
 import { Foundations, FoundationLinks, chapters } from "./Foundations";
@@ -435,6 +436,12 @@ function Gallery({
   );
 }
 const words: Record<string, string> = {
+  markerCount: "묶음 수",
+  atMaxZoom: "최대 확대",
+  chartMode: "막대 방향",
+  days: "표시 일수",
+  metric: "지표",
+  loginResult: "연결 결과",
   brand: "서비스 이름",
   loop: "순환 이동",
   mondayFirst: "월요일 시작",
@@ -546,6 +553,22 @@ function Detail({ i }: { i: Item }) {
                 사용 기준
               </h2>
               <p>{i.usage}</p>
+              {["MapMarker", "BarChart", "GoogleSignInButton"].includes(
+                i.name,
+              ) && (
+                <div className="links">
+                  <a
+                    href={"./recipes.html#" + i.name}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    정적 HTML 예제 ↗
+                  </a>
+                  <a href="./roots-static.zip" download>
+                    HTML·CSS 내려받기
+                  </a>
+                </div>
+              )}
               {inline && (
                 <p>
                   문서에서는 옵션을 편집하면서 모양을 확인할 수 있도록 펼친
@@ -662,7 +685,9 @@ function Detail({ i }: { i: Item }) {
               <div
                 data-narrow={narrow}
                 className="instance"
-                data-wide={["WebHeader", "DataGrid"].includes(i.name)}
+                data-wide={["WebHeader", "DataGrid", "BarChart"].includes(
+                  i.name,
+                )}
                 key={cycle}
                 onClick={(e) => {
                   if (
@@ -895,6 +920,14 @@ function Guide({ ai }: { ai: boolean }) {
           <Block value={brief} />
           <h2>React 설치</h2>
           <Block value={install} />
+          <h2>정적 웹에서 사용하기</h2>
+          <p>지도 핀, 막대 차트, Google 로그인 버튼을 React 없이 확인하세요.</p>
+          <div className="links">
+            <a href="./recipes.html">동작 예제 보기</a>
+            <a href="./roots-static.zip" download>
+              HTML·CSS 내려받기
+            </a>
+          </div>
           <h2>파일별 다운로드</h2>
           <div className="links">
             {[

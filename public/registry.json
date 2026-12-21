@@ -1,7 +1,7 @@
 {
-  "version": "0.9.0",
-  "revision": "3e7bcec1b6af34d3",
-  "install": "npm install https://wondesignstudio.github.io/roots/roots-ui-3e7bcec1b6af34d3.tgz",
+  "version": "0.10.0",
+  "revision": "7976227ab00abb7c",
+  "install": "npm install https://wondesignstudio.github.io/roots/roots-ui-7976227ab00abb7c.tgz",
   "package": "@roots/ui",
   "coverage": {
     "source": "https://montage.wanted.co.kr/docs/components",
@@ -2445,6 +2445,99 @@
       "source": "src/kit/grid.tsx",
       "url": "#/DataGrid",
       "example": "import { useState } from \"react\"\nimport { DataGrid } from \"@roots/ui\"\nimport \"@roots/ui/style.css\"\n\nexport default function Example() {\n  const [value,setValue] = useState([[\"화면 설계\",\"이서윤\",\"80%\"],[\"사용성 조사\",\"김도현\",\"100%\"],[\"문구 검토\",\"최지우\",\"60%\"],[\"접근성 검사\",\"김도현\",\"40%\"],[\"배포 준비\",\"이서윤\",\"20%\"]])\n  return <DataGrid onRowsChange={setValue} caption={\"업무 현황\"} headers={[\"작업\",\"담당자\",\"진행률\"]} rows={value} pageSize={3} selectable editable />\n}"
+    },
+    {
+      "name": "MapMarker",
+      "layer": "Molecules",
+      "ko": "지도 핀과 묶음",
+      "description": "장소 하나는 핀으로, 모여 있는 장소는 숫자로 표시합니다.",
+      "usage": "핀은 onPreview, 묶음은 onZoom을 호출합니다. atMaxZoom에서는 onList로 같은 위치의 목록을 엽니다. 좌표와 확대 수준은 지도에서 관리하세요.",
+      "avoid": "표시 숫자와 실제 목록 개수를 일치시키세요. 지도 아이콘 자체에 키보드 초점을 중복 지정하지 마세요.",
+      "a11y": "시설명이나 ‘12곳 보기’로 읽습니다. 닫을 때 전달받은 버튼이나 ref에 focus()를 호출하세요.",
+      "dependsOn": [],
+      "props": {
+        "markerCount": 12,
+        "atMaxZoom": false,
+        "selected": false
+      },
+      "controls": {
+        "markerCount": [
+          2,
+          12,
+          128,
+          999
+        ],
+        "atMaxZoom": true,
+        "selected": true
+      },
+      "category": "Roots",
+      "reference": null,
+      "source": "src/kit/metrics.tsx",
+      "url": "#/MapMarker",
+      "example": "import { useState } from \"react\"\nimport { MapMarker } from \"@roots/ui\"\nimport \"@roots/ui/style.css\"\n\nexport default function Example() {\n  const [active,setActive]=useState<HTMLButtonElement|null>(null)\n  const [max,setMax]=useState(false)\n  return <div>\n     <MapMarker kind=\"pin\" name=\"중앙 수영장\" selected={active ? active.dataset.kind===\"pin\" : false} onPreview={e=>setActive(e.currentTarget)} />\n     <MapMarker kind=\"cluster\" count={12} selected={active?.dataset.kind===\"cluster\"} atMaxZoom={max}\n       onZoom={()=>{setActive(null);setMax(true)}} onList={e=>setActive(e.currentTarget)} />\n     {max && !active && <p role=\"status\">최대 확대입니다. 묶음을 다시 누르면 목록이 열립니다.</p>}\n     {active && <div role=\"region\" aria-label=\"선택 결과\">\n       {active.dataset.action===\"list\" ? \"같은 위치의 시설 목록\" : \"중앙 수영장 미리보기\"}\n       <button type=\"button\" autoFocus onClick={()=>{active.focus();setActive(null)}}>닫기</button>\n     </div>}\n    </div>\n}"
+    },
+    {
+      "name": "BarChart",
+      "layer": "Molecules",
+      "ko": "막대 차트",
+      "description": "날짜별 추이와 항목별 비율을 비교합니다.",
+      "usage": "세로 막대 아래에 모든 날짜의 값을 표시합니다. 가로 막대는 분자와 분모를 함께 보여 줍니다. 기간 전환과 집계는 제품에서 처리하세요.",
+      "avoid": "실제 0과 수집 전(pending), 누락(null)을 구분하세요. 분모가 없거나 0이면 비율은 —입니다.",
+      "a11y": "날짜와 실제 수치를 목록으로 읽습니다. 오늘은 문구로도 표시하고 긴 항목명은 줄을 바꿉니다.",
+      "dependsOn": [],
+      "props": {
+        "chartMode": "일별 세로",
+        "days": 7,
+        "metric": "방문"
+      },
+      "controls": {
+        "chartMode": [
+          "일별 세로",
+          "항목별 가로"
+        ],
+        "days": [
+          7,
+          28
+        ],
+        "metric": [
+          "방문",
+          "조회"
+        ]
+      },
+      "category": "Roots",
+      "reference": null,
+      "source": "src/kit/metrics.tsx",
+      "url": "#/BarChart",
+      "example": "import { BarChart } from \"@roots/ui\"\nimport \"@roots/ui/style.css\"\n\nexport default function Example() {\n  return <BarChart variant=\"daily\" label=\"7일 방문 수\" data={[\n  {\n    \"date\": \"2026-12-15\",\n    \"value\": 84,\n    \"today\": false\n  },\n  {\n    \"date\": \"2026-12-16\",\n    \"value\": 0,\n    \"today\": false\n  },\n  {\n    \"date\": \"2026-12-17\",\n    \"value\": null,\n    \"today\": false\n  },\n  {\n    \"date\": \"2026-12-18\",\n    \"value\": \"pending\",\n    \"today\": false\n  },\n  {\n    \"date\": \"2026-12-19\",\n    \"value\": 175,\n    \"today\": false\n  },\n  {\n    \"date\": \"2026-12-20\",\n    \"value\": 142,\n    \"today\": false\n  },\n  {\n    \"date\": \"2026-12-21\",\n    \"value\": 118,\n    \"today\": true\n  }\n]} />\n}"
+    },
+    {
+      "name": "GoogleSignInButton",
+      "layer": "Atoms",
+      "ko": "Google 로그인 버튼",
+      "description": "Google 계정으로 서비스를 계속 이용합니다.",
+      "usage": "인증은 onClick에서 시작하고 요청 중에는 loading을 켜세요. 취소·실패 시 finally에서 해제하세요. 예제는 실제 계정에 연결하지 않습니다.",
+      "avoid": "Google 다색 G와 흰색 배경, 테두리, 로고 간격은 제품 테마로 변경하지 마세요.",
+      "a11y": "키보드로 실행할 수 있습니다. 연결 중 aria-busy와 disabled가 적용되며 결과는 제품의 상태 문구로 안내하세요.",
+      "dependsOn": [],
+      "props": {
+        "loading": false,
+        "disabled": false,
+        "loginResult": "취소"
+      },
+      "controls": {
+        "loading": true,
+        "disabled": true,
+        "loginResult": [
+          "취소",
+          "실패",
+          "성공"
+        ]
+      },
+      "category": "Roots",
+      "reference": null,
+      "source": "src/kit/metrics.tsx",
+      "url": "#/GoogleSignInButton",
+      "example": "import { useState } from \"react\"\nimport { GoogleSignInButton } from \"@roots/ui\"\nimport \"@roots/ui/style.css\"\n\nexport default function Example() {\n  const [busy,setBusy]=useState(false)\n  const [message,setMessage]=useState(\"\")\n  async function start(){\n    if(busy) return\n    setBusy(true)\n    setMessage(\"연결 중\")\n    try{\n      // 실제 제품에서는 이 부분을 인증 요청으로 교체하세요.\n      await new Promise(resolve=>setTimeout(resolve,800))\n      setMessage(\"연결 취소\")\n    } catch {setMessage(\"다시 시도하세요\")}\n    finally {setBusy(false)}\n  }\n  return <div><GoogleSignInButton onClick={start} loading={busy || false} disabled={false} /><p role=\"status\">{message}</p></div>\n}"
     }
   ]
 }

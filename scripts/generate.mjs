@@ -6,6 +6,8 @@ import {
 } from "node:fs";
 import {
   themes,
+  googleLogo,
+  googleSignIn,
   palette,
   scales,
   motion,
@@ -148,6 +150,14 @@ tokens.typography = typeRoles.map(([name, size, height, weight]) => {
     throw Error(name);
   return { name, size, height, weight };
 });
+tokens.googleSignIn = Object.fromEntries(
+  Object.entries(googleSignIn)
+    .map(([name, v]) => ["google-" + name, v])
+    .map(([k, v]) => {
+      dims[k] = v;
+      return [k, { $type: "string", $value: v }];
+    }),
+);
 css = ":root {\n" + cssVars(dims) + "\n}\n" + css;
 let specimens = "";
 for (const { size, height, weight } of tokens.typography) {
@@ -232,6 +242,17 @@ save("policy", {
 css +=
   "@media (prefers-reduced-motion: reduce) { :root, [data-roots-theme] { --roots-duration-layout: 0ms; --roots-duration-feedback: 0ms; } }\n";
 save("tokens", tokens);
+const fontDir = "node_modules/@fontsource/google-sans/";
+write("public/GoogleSans-LICENSE.txt", read(fontDir + "LICENSE"));
+const latin = read(
+  fontDir + "files/google-sans-latin-500-normal.woff2",
+).toString("base64");
+css +=
+  "\n/* Google Identity · https://developers.google.com/identity/branding-guidelines */\n:root{--roots-google-logo:url(data:image/png;base64," +
+  googleLogo +
+  ')}\n@font-face{font-family:"Google Sans";font-style:normal;font-weight:500;font-display:swap;src:url(data:font/woff2;base64,' +
+  latin +
+  ') format("woff2");unicode-range:U+0000-00FF}\n';
 write("public/tokens.css", css);
 const { version } = JSON.parse(read("package.json"));
 const all = catalog.map(

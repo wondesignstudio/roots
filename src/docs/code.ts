@@ -58,7 +58,7 @@ export function snippet(i: Item, values: Record<string, Value>) {
             "checkedValues",
             "dates",
           ].find((k) => k in values);
-  if (stateKey && i.name !== "PageCounter") {
+  if (stateKey && i.name !== "PageCounter" && i.name !== "MapMarker") {
     const cb = (
       {
         tags: "onTagsChange",
@@ -173,6 +173,43 @@ export function snippet(i: Item, values: Record<string, Value>) {
       props +
       ' actions={<Button block onClick={() => setChecked(true)}>초기화</Button>}>\n    <SettingRow label="댓글 알림" checked={checked} onChange={e => setChecked(e.target.checked)} />\n  </SettingsLayout>';
   }
+  if (i.name === "MapMarker") {
+    head = `  const [active,setActive]=useState<HTMLButtonElement|null>(null)
+  const [max,setMax]=useState(${values.atMaxZoom})\n`;
+    markup = `<div>
+     <MapMarker kind="pin" name="중앙 수영장" selected={active ? active.dataset.kind==="pin" : ${values.selected}} onPreview={e=>setActive(e.currentTarget)} />
+     <MapMarker kind="cluster" count={${values.markerCount}} selected={active?.dataset.kind==="cluster"} atMaxZoom={max}
+       onZoom={()=>{setActive(null);setMax(true)}} onList={e=>setActive(e.currentTarget)} />
+     {max && !active && <p role="status">최대 확대입니다. 묶음을 다시 누르면 목록이 열립니다.</p>}
+     {active && <div role="region" aria-label="선택 결과">
+       {active.dataset.action==="list" ? "같은 위치의 시설 목록" : "중앙 수영장 미리보기"}
+       <button type="button" autoFocus onClick={()=>{active.focus();setActive(null)}}>닫기</button>
+     </div>}
+    </div>`;
+  }
+  if (i.name === "BarChart") {
+    const daily = values.chartMode === "일별 세로";
+    const entries = daily
+      ? dailyExample(Number(values.days), String(values.metric))
+      : comparisonExample;
+    markup = `<BarChart variant="${daily ? "daily" : "comparison"}" label="${daily ? values.days + "일 " + values.metric + " 수" : "항목별 비교"}" data={${JSON.stringify(entries, null, 2)}} />`;
+  }
+  if (i.name === "GoogleSignInButton") {
+    head = `  const [busy,setBusy]=useState(false)
+  const [message,setMessage]=useState("")
+  async function start(){
+    if(busy) return
+    setBusy(true)
+    setMessage("연결 중")
+    try{
+      // 실제 제품에서는 이 부분을 인증 요청으로 교체하세요.
+      await new Promise(resolve=>setTimeout(resolve,800))
+      setMessage("${values.loginResult === "실패" ? "연결 실패 · 다시 시도하세요" : values.loginResult === "성공" ? "연결 완료" : "연결 취소"}")
+    } catch {setMessage("다시 시도하세요")}
+    finally {setBusy(false)}
+  }\n`;
+    markup = `<div><GoogleSignInButton onClick={start} loading={busy || ${values.loading}} disabled={${values.disabled}} /><p role="status">{message}</p></div>`;
+  }
   return (
     (head ? 'import { useState } from "react"\n' : "") +
     "import { " +
@@ -184,3 +221,54 @@ export function snippet(i: Item, values: Record<string, Value>) {
     "\n}"
   );
 }
+
+export function dailyExample(days: number, metric: string) {
+  const values = [
+    48,
+    36,
+    80,
+    112,
+    70,
+    66,
+    124,
+    58,
+    72,
+    69,
+    92,
+    105,
+    83,
+    78,
+    120,
+    96,
+    118,
+    130,
+    60,
+    87,
+    150,
+    84,
+    0,
+    null,
+    "pending",
+    175,
+    142,
+    118,
+  ] as const;
+  return values
+    .map((v, i) => ({
+      date: new Date(Date.UTC(2026, 10, 24 + i)).toISOString().slice(0, 10),
+      value: typeof v === "number" && metric === "조회" ? v * 2 : v,
+      today: i === 27,
+    }))
+    .slice(-days);
+}
+export const comparisonExample = [
+  { label: "상세 진입", numerator: 175, denominator: 280 },
+  {
+    label: "주말 자유수영 시설 안내 페이지에서 운영시간 자세히 보기",
+    numerator: 0,
+    denominator: 280,
+  },
+  { label: "예약 완료", numerator: 0, denominator: 0 },
+  { label: "공유", numerator: null, denominator: 280 },
+  { label: "저장", numerator: "pending", denominator: null },
+] as const;

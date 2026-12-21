@@ -1439,3 +1439,41 @@ dialog::backdrop {
     width: 100%;
   }
 }
+.metric-demo {
+  display: grid;
+  gap: var(--roots-space-12);
+  width: 100%;
+  text-align: center;
+}
+.metric-demo [role="status"] {
+  font-size: var(--roots-font-14);
+  line-height: var(--roots-height-20);
+  color: var(--roots-muted);
+}
+.marker-surface {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  min-height: 144px;
+  background: repeating-linear-gradient(
+    36deg,
+    var(--roots-line) 0 36px,
+    var(--roots-surface) 36px 44px
+  );
+  border-radius: var(--roots-radius-12);
+}
+.marker-result {
+  background: var(--roots-surface);
+  border-radius: var(--roots-radius-12);
+  padding: var(--roots-space-16);
+  display: grid;
+  gap: var(--roots-space-8);
+  text-align: left;
+}
+.marker-result ol {
+  padding: 0;
+  margin: 0;
+  list-style: inside decimal;
+  max-height: 180px;
+  overflow: auto;
+}

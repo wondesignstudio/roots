@@ -1,6 +1,6 @@
 # Category · 카테고리
 
-Roots 0.9.0 · Molecules · Navigations
+Roots 0.10.0 · Molecules · Navigations
 
 같은 영역의 세부 분류를 고릅니다. 하위 분류별로 같은 종류의 콘텐츠를 표시하세요.
 

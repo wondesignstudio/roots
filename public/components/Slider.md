@@ -1,6 +1,6 @@
 # Slider · 슬라이더
 
-Roots 0.9.0 · Atoms · Selection And Input
+Roots 0.10.0 · Atoms · Selection And Input
 
 범위 안에서 값을 조정합니다. 드래그와 방향키를 지원합니다. 조정한 숫자를 함께 보여 주세요.
 

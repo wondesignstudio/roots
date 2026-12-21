@@ -1,4 +1,5 @@
-import { useState, type ComponentType } from "react";
+import { dailyExample, comparisonExample } from "./code";
+import { useState, useRef, useEffect, type ComponentType } from "react";
 import { Search } from "lucide-react";
 import * as Kit from "../kit";
 import type { Item, Value } from "./data";
@@ -29,6 +30,24 @@ export function Example({
       return value;
     }
   });
+  if (item.name === "MapMarker")
+    return <MarkerPreview values={values} update={update} />;
+  if (item.name === "GoogleSignInButton")
+    return <LoginPreview values={values} />;
+  if (item.name === "BarChart")
+    return values.chartMode === "일별 세로" ? (
+      <Kit.BarChart
+        variant="daily"
+        label={values.days + "일 " + values.metric + " 수"}
+        data={dailyExample(Number(values.days), String(values.metric))}
+      />
+    ) : (
+      <Kit.BarChart
+        variant="comparison"
+        label="항목별 비교"
+        data={comparisonExample}
+      />
+    );
   if (item.name === "SkipLink")
     return (
       <Kit.SkipLink targetId="example-usage">
@@ -295,4 +314,121 @@ export function Example({
       />
     );
   return <El {...values} />;
+}
+
+function MarkerPreview({
+  values,
+  update,
+}: {
+  values: Values;
+  update: (key: string, v: Value) => void;
+}) {
+  const [source, setSource] = useState<HTMLButtonElement | null>(null);
+  const dismiss = useRef<HTMLButtonElement>(null);
+  const [zoom, setZoom] = useState(false);
+  const close = () => {
+    source?.focus();
+    setSource(null);
+    update("selected", false);
+  };
+  useEffect(() => {
+    if (source) dismiss.current?.focus();
+  }, [source]);
+  return (
+    <div
+      className="metric-demo"
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && source) close();
+      }}
+    >
+      <div className="marker-surface">
+        <Kit.MapMarker
+          kind="pin"
+          name="중앙 수영장"
+          selected={!!values.selected}
+          onPreview={(e) => {
+            setSource(e.currentTarget);
+            update("selected", true);
+          }}
+        />
+        <Kit.MapMarker
+          kind="cluster"
+          count={Number(values.markerCount)}
+          selected={source?.dataset.kind === "cluster"}
+          atMaxZoom={!!values.atMaxZoom}
+          onZoom={() => {
+            setSource(null);
+            update("selected", false);
+            update("atMaxZoom", true);
+            setZoom(true);
+          }}
+          onList={(e) => {
+            update("selected", false);
+            setSource(e.currentTarget);
+          }}
+        />
+      </div>
+      {source ? (
+        <div className="marker-result">
+          {source.dataset.kind === "cluster" ? (
+            <>
+              <strong>같은 위치의 시설 {Number(values.markerCount)}곳</strong>
+              <ol>
+                {Array.from({ length: Number(values.markerCount) }, (_, i) => (
+                  <li key={i}>중앙 수영장 {i + 1}관</li>
+                ))}
+              </ol>
+            </>
+          ) : (
+            <>
+              <strong>중앙 수영장</strong>
+              <div>자유수영 · 25m 레인</div>
+            </>
+          )}
+          <Kit.Button
+            ref={dismiss}
+            size="medium"
+            variant="soft"
+            onClick={close}
+          >
+            닫기
+          </Kit.Button>
+        </div>
+      ) : (
+        <div role="status">
+          {zoom && values.atMaxZoom
+            ? "최대 확대입니다. 묶음을 다시 눌러 목록을 보세요."
+            : "핀이나 숫자를 선택하세요."}
+        </div>
+      )}
+    </div>
+  );
+}
+function LoginPreview({ values }: { values: Values }) {
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState("");
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  return (
+    <div className="metric-demo">
+      <Kit.GoogleSignInButton
+        loading={busy || !!values.loading}
+        disabled={!!values.disabled}
+        onClick={() => {
+          setBusy(true);
+          timer.current = window.setTimeout(() => {
+            setBusy(false);
+            setResult(
+              values.loginResult === "취소"
+                ? "연결을 취소했어요."
+                : values.loginResult === "실패"
+                  ? "연결하지 못했어요. 다시 시도하세요."
+                  : "연결했어요.",
+            );
+          }, 900);
+        }}
+      />
+      <div role="status">{busy || values.loading ? "연결 중" : result}</div>
+    </div>
+  );
 }

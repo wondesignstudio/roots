@@ -21,3 +21,4 @@ export * from "./explore.js";
 export * from "./fields.js";
 export * from "./upload.js";
 export * from "./grid.js";
+export * from "./metrics.js";

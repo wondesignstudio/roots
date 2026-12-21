@@ -67,12 +67,18 @@ const full = [
     0,
     lines.findIndex((line) => line.startsWith("## Components")),
   ),
+  "Static HTML, CSS, icons and examples · " +
+    url +
+    "recipes.html · " +
+    url +
+    "roots-static.zip",
+  "상위 요소에서 --product-data-accent로 MapMarker의 선택 배경과 BarChart의 강조색을 지정합니다. GoogleSignInButton의 로고와 색상은 유지합니다. 정적 예제에는 roots.css, leaflet.js, demo.js, data.json이 있습니다.",
   "## 사용 방법",
   "요청한 화면에 맞는 예제를 아래에서 찾고 제품에 필요한 부분만 조합합니다. 설치 명령은 React 프로젝트용입니다. 다른 환경은 CSS 변수와 정책을 참고합니다. 예제의 API 주소와 저장 동작은 제품에 맞게 바꿉니다.",
   "## Policy",
   text("policy.json"),
   "## CSS tokens",
-  text("tokens.css"),
+  text("tokens.css").split("/* Google Identity")[0],
   "## Components · " + components.length,
   ...components.map((c) => text("components/" + c.name + ".md")),
   "## License",
@@ -94,6 +100,7 @@ const files = Object.fromEntries(
     "DESIGN.md",
     "README.md",
     "Lucide-LICENSE.txt",
+    "GoogleSans-LICENSE.txt",
     "Pretendard-LICENSE.txt",
   ].map((name) => [name, readFileSync("public/" + name)]),
 );

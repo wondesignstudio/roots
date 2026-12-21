@@ -1,6 +1,6 @@
 # PushBadge · 알림 배지
 
-Roots 0.9.0 · Atoms · Feedback
+Roots 0.10.0 · Atoms · Feedback
 
 새 알림 수 또는 유무를 표시합니다. 읽음 처리에 맞춰 개수를 갱신하세요.
 

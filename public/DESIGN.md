@@ -11,7 +11,7 @@ Roots의 탐색과 기본 조작에는 무채색을 쓴다. 글자 굵기, 명�
 
 ## 컴포넌트 범위
 
-[Montage 목록](https://montage.wanted.co.kr/docs/components)의 기능을 동작 5개, 콘텐츠 11개, 피드백 6개, 로딩 2개, 탐색 9개, 오버레이 6개, 선택과 입력 15개로 나눈다. 기능 분류는 찾을 때, 아토믹 단계는 조합할 때 쓴다. 같은 기능은 이름이 달라도 하나로 센다. Stack, SettingRow, NotificationSettings, SettingsLayout, SettingsPage는 실제 화면을 구성하는 Roots 확장이다. Breadcrumb, Divider, RadioGroup, PasswordField, FilePicker와 Link, SkipLink, CheckboxGroup, DateRangePicker에 웹 헤더, 사이드 메뉴, 본문 목차, 캐러셀, 코치마크, 화면 읽기용 문구, 태그 입력, 월간 달력, 데이터 그리드, 파일 업로드를 더해 확장은 24개다. [웹 기능 비교표](WEB-COVERAGE.md)에 범위를 구분했다.
+[Montage 목록](https://montage.wanted.co.kr/docs/components)의 기능을 동작 5개, 콘텐츠 11개, 피드백 6개, 로딩 2개, 탐색 9개, 오버레이 6개, 선택과 입력 15개로 나눈다. 기능 분류는 찾을 때, 아토믹 단계는 조합할 때 쓴다. 같은 기능은 이름이 달라도 하나로 센다. Stack, SettingRow, NotificationSettings, SettingsLayout, SettingsPage는 실제 화면을 구성하는 Roots 확장이다. Breadcrumb, Divider, RadioGroup, PasswordField, FilePicker와 Link, SkipLink, CheckboxGroup, DateRangePicker에 웹 헤더, 사이드 메뉴, 본문 목차, 캐러셀, 코치마크, 화면 읽기용 문구, 태그 입력, 월간 달력, 데이터 그리드, 파일 업로드를 더했다. MapMarker, BarChart, GoogleSignInButton까지 포함하면 확장은 27개다. [웹 기능 비교표](WEB-COVERAGE.md)에 범위를 구분했다.
 
 위 숫자는 웹에서 제공하는 역할의 수를 뜻한다. 상세 속성과 시각적 변형은 Roots 자체 기준을 따른다. 날짜 및 시간 입력은 기기 기본 선택기에 맡긴다. 표는 전달한 행을 정렬하며 서버 요청, 대용량 페이지 처리와 업무별 동작은 제품이 연결한다.
 

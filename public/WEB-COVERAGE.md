@@ -1,10 +1,10 @@
 # Roots 웹 컴포넌트 검토
 
-2026-12-21 · v0.9.0
+2026-12-21 · v0.10.0
 
 ## 지금 사용할 수 있는 범위
 
-[원티드 몽타주](https://montage.wanted.co.kr/docs/components) 공개 목록 54개 역할에 Roots 항목이 있다. Roots 자체 확장은 24개로 총 78개다. 각 컴포넌트의 세부 옵션이나 플랫폼별 동작은 서로 다를 수 있다.
+[원티드 몽타주](https://montage.wanted.co.kr/docs/components) 공개 목록 54개 역할에 Roots 항목이 있다. Roots 자체 확장은 27개로 총 81개다. 각 컴포넌트의 세부 옵션이나 플랫폼별 동작은 서로 다를 수 있다.
 
 [KRDS 컴포넌트](https://www.krds.go.kr/html/site/component/component_summary.html)의 모바일 분류를 제외한 47개 항목을 Roots의 공개 API, 예제와 문서 사이트 구현에 대조했다. 이 표는 역할 단위의 기능 검토다. KRDS 준수 인증이나 개별 지침 전체의 합격 여부를 뜻하지 않는다.
 

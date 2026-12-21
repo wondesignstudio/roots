@@ -10,7 +10,7 @@ assert.equal(
   new Set(components.map((i) => i.reference).filter(Boolean)).size,
   54,
 );
-assert.equal(new Set(components.map((i) => i.name)).size, 78);
+assert.equal(new Set(components.map((i) => i.name)).size, 81);
 const server = await preview({
   preview: { port: 0, host: "127.0.0.1", open: false },
 });
