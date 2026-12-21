@@ -12,7 +12,7 @@
 
 ## React에서 사용하기
 
-React 18.3 또는 19와 React DOM을 쓰는 ESM 프로젝트에서 실행하세요. GitHub 릴리스에 버전을 고정한 패키지입니다.
+React 18.3 또는 19와 React DOM을 쓰는 ESM 프로젝트에서 실행하세요. 최신 검증본은 [AI 가이드의 React 설치](https://wondesignstudio.github.io/roots/#/guide) 또는 [registry.json](public/registry.json)의 `install` 명령으로 설치합니다. 파일 이름에 빌드 식별자가 들어가므로 기존 프로젝트의 설치 버전은 유지됩니다. 아래 명령은 v0.9.0 릴리스에 고정합니다.
 
 ```sh
 npm install https://github.com/wondesignstudio/roots/releases/download/v0.9.0/roots-ui-0.9.0.tgz
