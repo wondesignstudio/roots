@@ -1,0 +1,262 @@
+:root {
+  --roots-space-0: 0px;
+  --roots-space-4: 4px;
+  --roots-space-8: 8px;
+  --roots-space-12: 12px;
+  --roots-space-16: 16px;
+  --roots-space-20: 20px;
+  --roots-space-24: 24px;
+  --roots-space-28: 28px;
+  --roots-space-32: 32px;
+  --roots-space-36: 36px;
+  --roots-space-40: 40px;
+  --roots-space-48: 48px;
+  --roots-space-56: 56px;
+  --roots-space-64: 64px;
+  --roots-space-72: 72px;
+  --roots-space-80: 80px;
+  --roots-space-96: 96px;
+  --roots-radius-0: 0px;
+  --roots-radius-4: 4px;
+  --roots-radius-8: 8px;
+  --roots-radius-12: 12px;
+  --roots-radius-16: 16px;
+  --roots-radius-20: 20px;
+  --roots-radius-24: 24px;
+  --roots-radius-999: 999px;
+  --roots-font-12: 12px;
+  --roots-font-13: 13px;
+  --roots-font-14: 14px;
+  --roots-font-15: 15px;
+  --roots-font-16: 16px;
+  --roots-font-18: 18px;
+  --roots-font-20: 20px;
+  --roots-font-24: 24px;
+  --roots-font-28: 28px;
+  --roots-font-32: 32px;
+  --roots-font-40: 40px;
+  --roots-height-16: 16px;
+  --roots-height-20: 20px;
+  --roots-height-24: 24px;
+  --roots-height-28: 28px;
+  --roots-height-32: 32px;
+  --roots-height-36: 36px;
+  --roots-height-40: 40px;
+  --roots-height-44: 44px;
+  --roots-height-48: 48px;
+  --roots-height-52: 52px;
+  --roots-height-56: 56px;
+  --roots-height-64: 64px;
+  --roots-stroke-1: 1px;
+  --roots-stroke-2: 2px;
+  --roots-stroke-4: 4px;
+  --roots-duration-feedback: 160ms;
+  --roots-ease-feedback: ease-out;
+  --roots-duration-layout: 280ms;
+  --roots-ease-layout: cubic-bezier(0, 0, 0, 1);
+  --roots-duration-spin: 800ms;
+  --roots-ease-spin: linear;
+  --roots-red-50: #fff2f0;
+  --roots-red-100: #ffe2de;
+  --roots-red-200: #ffc6c0;
+  --roots-red-300: #ffa299;
+  --roots-red-400: #fa746b;
+  --roots-red-500: #ef4944;
+  --roots-red-600: #d72d2d;
+  --roots-red-700: #b42025;
+  --roots-red-800: #921d24;
+  --roots-red-900: #761b23;
+  --roots-orange-50: #fff4eb;
+  --roots-orange-100: #ffe6d0;
+  --roots-orange-200: #ffcea8;
+  --roots-orange-300: #ffad72;
+  --roots-orange-400: #ff883e;
+  --roots-orange-500: #f96718;
+  --roots-orange-600: #da4a08;
+  --roots-orange-700: #b3370a;
+  --roots-orange-800: #8f2d11;
+  --roots-orange-900: #712710;
+  --roots-amber-50: #fffaeb;
+  --roots-amber-100: #fff1c8;
+  --roots-amber-200: #ffe287;
+  --roots-amber-300: #ffce52;
+  --roots-amber-400: #ffb925;
+  --roots-amber-500: #f09a09;
+  --roots-amber-600: #cc7103;
+  --roots-amber-700: #a55107;
+  --roots-amber-800: #863e0d;
+  --roots-amber-900: #6d330d;
+  --roots-lime-50: #f6fceb;
+  --roots-lime-100: #e8f9c9;
+  --roots-lime-200: #d2ef96;
+  --roots-lime-300: #b3e357;
+  --roots-lime-400: #92cd2e;
+  --roots-lime-500: #71af14;
+  --roots-lime-600: #528a0b;
+  --roots-lime-700: #406b0e;
+  --roots-lime-800: #365511;
+  --roots-lime-900: #2a4512;
+  --roots-green-50: #ecfcf1;
+  --roots-green-100: #d5f8e1;
+  --roots-green-200: #b0efc8;
+  --roots-green-300: #7fe0aa;
+  --roots-green-400: #45ca86;
+  --roots-green-500: #20b16c;
+  --roots-green-600: #118d54;
+  --roots-green-700: #0d6d44;
+  --roots-green-800: #105739;
+  --roots-green-900: #104731;
+  --roots-teal-50: #ecfcf9;
+  --roots-teal-100: #cbf7ef;
+  --roots-teal-200: #99eee2;
+  --roots-teal-300: #58dfcc;
+  --roots-teal-400: #28c7b4;
+  --roots-teal-500: #0eac9d;
+  --roots-teal-600: #07877d;
+  --roots-teal-700: #086c66;
+  --roots-teal-800: #0c5653;
+  --roots-teal-900: #0b4343;
+  --roots-cyan-50: #ebfbff;
+  --roots-cyan-100: #cef4fb;
+  --roots-cyan-200: #a0e7f5;
+  --roots-cyan-300: #64d5eb;
+  --roots-cyan-400: #26bbd9;
+  --roots-cyan-500: #0c9fbe;
+  --roots-cyan-600: #057f9c;
+  --roots-cyan-700: #0a657f;
+  --roots-cyan-800: #0d5068;
+  --roots-cyan-900: #0f4056;
+  --roots-blue-50: #eff6ff;
+  --roots-blue-100: #dbebff;
+  --roots-blue-200: #bcd9ff;
+  --roots-blue-300: #8bbeff;
+  --roots-blue-400: #569aff;
+  --roots-blue-500: #307bfa;
+  --roots-blue-600: #1e5de5;
+  --roots-blue-700: #1c48b9;
+  --roots-blue-800: #1c3b90;
+  --roots-blue-900: #172f68;
+  --roots-indigo-50: #f0f3ff;
+  --roots-indigo-100: #e1e6ff;
+  --roots-indigo-200: #c9d2ff;
+  --roots-indigo-300: #a6b4ff;
+  --roots-indigo-400: #818efc;
+  --roots-indigo-500: #6067ef;
+  --roots-indigo-600: #4847d8;
+  --roots-indigo-700: #3a36b5;
+  --roots-indigo-800: #322f91;
+  --roots-indigo-900: #2b2b70;
+  --roots-violet-50: #f6f3ff;
+  --roots-violet-100: #ece6ff;
+  --roots-violet-200: #ddd0ff;
+  --roots-violet-300: #c4aeff;
+  --roots-violet-400: #a885ff;
+  --roots-violet-500: #8c5af5;
+  --roots-violet-600: #763be2;
+  --roots-violet-700: #612aba;
+  --roots-violet-800: #502598;
+  --roots-violet-900: #41217b;
+  --roots-purple-50: #fcf2ff;
+  --roots-purple-100: #f6e3ff;
+  --roots-purple-200: #efc8ff;
+  --roots-purple-300: #e0a2ff;
+  --roots-purple-400: #cd73fa;
+  --roots-purple-500: #b54bed;
+  --roots-purple-600: #9b2dd2;
+  --roots-purple-700: #7f22ae;
+  --roots-purple-800: #691e8c;
+  --roots-purple-900: #531b70;
+  --roots-pink-50: #fff1f7;
+  --roots-pink-100: #ffdeee;
+  --roots-pink-200: #ffc3e0;
+  --roots-pink-300: #ff99c8;
+  --roots-pink-400: #fb66ac;
+  --roots-pink-500: #ed408f;
+  --roots-pink-600: #d52172;
+  --roots-pink-700: #af175c;
+  --roots-pink-800: #90184f;
+  --roots-pink-900: #751740;
+  --roots-layout-header: 72px;
+  --roots-layout-header-compact: 64px;
+  --roots-layout-rail: 260px;
+  --roots-layout-rail-compact: 228px;
+  --roots-layout-content: 1200px;
+  --roots-layout-reading: 820px;
+  --roots-layout-preview: 440px;
+  --roots-layout-preview-narrow: 216px;
+  --roots-layout-sheet: 640px;
+  --roots-control-small: 32px;
+  --roots-control-medium: 40px;
+  --roots-control-large: 48px;
+  --roots-control-xlarge: 56px;
+  --roots-weight-400: 400;
+  --roots-weight-500: 500;
+  --roots-weight-550: 550;
+  --roots-weight-600: 600;
+  --roots-weight-650: 650;
+  --roots-weight-700: 700;
+  --roots-weight-750: 750;
+  --roots-weight-800: 800;
+  --roots-shadow-low: 0 1px 4px #0002;
+  --roots-shadow-raised: 0 4px 12px #00000012;
+  --roots-shadow-overlay: 0 8px 24px #00000024;
+  --roots-scrim: #0006;
+  --roots-focus-halo: 0 0 0 var(--roots-stroke-2) var(--roots-action), 0 0 0 calc(var(--roots-stroke-2) + var(--roots-space-4)) color-mix(in srgb, var(--roots-action) 10%, transparent);
+}
+:root, [data-roots-theme="light"] {
+  --roots-canvas: #ffffff;
+  --roots-surface: #ffffff;
+  --roots-subtle: #f5f5f5;
+  --roots-ink: #191919;
+  --roots-muted: #5f5f5f;
+  --roots-line: #e2e2e2;
+  --roots-edge: #808080;
+  --roots-action: #1c1c1c;
+  --roots-pressed: #3a3a3a;
+  --roots-soft: #ececec;
+  --roots-on-action: #ffffff;
+  --roots-danger: #131313;
+  --roots-danger-soft: #e4e4e4;
+  --roots-success: #2a2a2a;
+  --roots-success-soft: #ededed;
+  --roots-warning: #3c3c3c;
+  --roots-warning-soft: #f1f1f1;
+}
+[data-roots-theme="dark"] {
+  --roots-canvas: #141414;
+  --roots-surface: #1d1d1d;
+  --roots-subtle: #292929;
+  --roots-ink: #f5f5f5;
+  --roots-muted: #b7b7b7;
+  --roots-line: #404040;
+  --roots-edge: #999999;
+  --roots-action: #f1f1f1;
+  --roots-pressed: #cfcfcf;
+  --roots-soft: #343434;
+  --roots-on-action: #151515;
+  --roots-danger: #ffffff;
+  --roots-danger-soft: #424242;
+  --roots-success: #ededed;
+  --roots-success-soft: #353535;
+  --roots-warning: #dfdfdf;
+  --roots-warning-soft: #303030;
+}
+.roots-flow[data-gap="0"] { gap: var(--roots-space-0); }
+.roots-flow[data-padding="0"] { padding: var(--roots-space-0); }
+.roots-flow[data-gap="4"] { gap: var(--roots-space-4); }
+.roots-flow[data-padding="4"] { padding: var(--roots-space-4); }
+.roots-flow[data-gap="8"] { gap: var(--roots-space-8); }
+.roots-flow[data-padding="8"] { padding: var(--roots-space-8); }
+.roots-flow[data-gap="12"] { gap: var(--roots-space-12); }
+.roots-flow[data-padding="12"] { padding: var(--roots-space-12); }
+.roots-flow[data-gap="16"] { gap: var(--roots-space-16); }
+.roots-flow[data-padding="16"] { padding: var(--roots-space-16); }
+.roots-flow[data-gap="20"] { gap: var(--roots-space-20); }
+.roots-flow[data-padding="20"] { padding: var(--roots-space-20); }
+.roots-flow[data-gap="24"] { gap: var(--roots-space-24); }
+.roots-flow[data-padding="24"] { padding: var(--roots-space-24); }
+.roots-flow[data-gap="28"] { gap: var(--roots-space-28); }
+.roots-flow[data-padding="28"] { padding: var(--roots-space-28); }
+.roots-flow[data-gap="32"] { gap: var(--roots-space-32); }
+.roots-flow[data-padding="32"] { padding: var(--roots-space-32); }
+@media (prefers-reduced-motion: reduce) { :root, [data-roots-theme] { --roots-duration-layout: 0ms; --roots-duration-feedback: 0ms; } }

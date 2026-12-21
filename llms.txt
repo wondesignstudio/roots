@@ -1,0 +1,95 @@
+# Roots 0.9.0
+
+React 18.3–19 · MIT · https://github.com/wondesignstudio/roots
+Install the versioned package in the target React project and import @roots/ui/style.css once. Keep the product identity and inherit the product font. For a match to the docs, use Pretendard Variable from pretendard@1.3.9.
+
+npm install https://github.com/wondesignstudio/roots/releases/download/v0.9.0/roots-ui-0.9.0.tgz
+
+Start from the closest screen or component below. Each Markdown file includes its React example, usage, dependencies and accessibility notes. Read the installed lib/*.d.ts for actual props. Registry controls are demo values. Replace sample storage, uploads and handlers with product logic.
+Use Stack or approved spacing tokens. Avoid fractional lengths, negative spacing, inline styles and !important. Use neutral UI roles, shared motion and reduced motion. Preserve keyboard focus. Check mobile, desktop and error states. Run npx --no-install roots-check src on the adopted paths.
+
+- https://wondesignstudio.github.io/roots/policy.json
+- https://wondesignstudio.github.io/roots/tokens.json
+- https://wondesignstudio.github.io/roots/tokens.css
+- https://wondesignstudio.github.io/roots/registry.json
+- https://wondesignstudio.github.io/roots/WEB-COVERAGE.md
+
+## Components (78)
+- [Button · 버튼](https://wondesignstudio.github.io/roots/components/Button.md) — 누르면 작업을 실행합니다.
+- [Switch · 스위치](https://wondesignstudio.github.io/roots/components/Switch.md) — 켜거나 끄는 두 상태를 전환합니다.
+- [TextField · 텍스트 필드](https://wondesignstudio.github.io/roots/components/TextField.md) — 한 줄의 정보를 입력받습니다.
+- [Checkbox · 체크박스](https://wondesignstudio.github.io/roots/components/Checkbox.md) — 한 개 이상의 항목을 선택합니다.
+- [Badge · 배지](https://wondesignstudio.github.io/roots/components/Badge.md) — 짧은 문구로 항목의 상태를 표시합니다.
+- [Tabs · 탭](https://wondesignstudio.github.io/roots/components/Tabs.md) — 같은 맥락의 내용을 전환합니다.
+- [Radio · 라디오](https://wondesignstudio.github.io/roots/components/Radio.md) — 한 그룹에서 한 가지를 고릅니다.
+- [Select · 셀렉트](https://wondesignstudio.github.io/roots/components/Select.md) — 정해진 목록에서 값을 고릅니다.
+- [Progress · 진행률](https://wondesignstudio.github.io/roots/components/Progress.md) — 전체 작업 중 마친 비율을 표시합니다.
+- [Slider · 슬라이더](https://wondesignstudio.github.io/roots/components/Slider.md) — 범위 안에서 값을 조정합니다.
+- [Avatar · 아바타](https://wondesignstudio.github.io/roots/components/Avatar.md) — 이름의 첫 글자로 사용자를 식별합니다.
+- [Stack · 간격과 배치](https://wondesignstudio.github.io/roots/components/Stack.md) — 여러 요소를 일정한 간격으로 배치합니다.
+- [SearchField · 검색 필드](https://wondesignstudio.github.io/roots/components/SearchField.md) — 검색어를 입력하고 한 번에 지웁니다.
+- [FormField · 입력 항목](https://wondesignstudio.github.io/roots/components/FormField.md) — 입력창에 제목과 도움말, 오류를 연결합니다.
+- [Notice · 안내](https://wondesignstudio.github.io/roots/components/Notice.md) — 화면 안에서 상태 변화와 후속 행동을 설명합니다.
+- [SettingRow · 설정 행](https://wondesignstudio.github.io/roots/components/SettingRow.md) — 한 설정의 의미와 스위치를 묶습니다.
+- [NotificationSettings · 알림 그룹](https://wondesignstudio.github.io/roots/components/NotificationSettings.md) — 관련된 알림 설정을 한 그룹에서 다룹니다.
+- [SettingsLayout · 설정 레이아웃](https://wondesignstudio.github.io/roots/components/SettingsLayout.md) — 제목과 내용, 하단 행동 영역을 배치합니다.
+- [SettingsPage · 알림 설정 화면](https://wondesignstudio.github.io/roots/components/SettingsPage.md) — 설정 변경부터 저장과 재시도까지 연결합니다.
+- [ActionArea · 행동 영역](https://wondesignstudio.github.io/roots/components/ActionArea.md) — 서로 관련된 행동을 한 영역에 모읍니다.
+- [Chip · 칩](https://wondesignstudio.github.io/roots/components/Chip.md) — 키워드 하나를 선택하거나 해제합니다.
+- [IconButton · 아이콘 버튼](https://wondesignstudio.github.io/roots/components/IconButton.md) — 아이콘으로 짧은 동작을 실행합니다.
+- [TextButton · 텍스트 버튼](https://wondesignstudio.github.io/roots/components/TextButton.md) — 글자로 보조 동작을 제시합니다.
+- [Accordion · 아코디언](https://wondesignstudio.github.io/roots/components/Accordion.md) — 제목을 눌러 관련 내용을 펼치거나 접습니다.
+- [AvatarGroup · 아바타 그룹](https://wondesignstudio.github.io/roots/components/AvatarGroup.md) — 여러 참여자와 남은 인원을 보여줍니다.
+- [Card · 카드](https://wondesignstudio.github.io/roots/components/Card.md) — 하나의 콘텐츠를 이미지와 설명으로 소개합니다.
+- [ListCard · 목록 카드](https://wondesignstudio.github.io/roots/components/ListCard.md) — 이미지 옆에 제목과 메타 정보를 배치합니다.
+- [ListCell · 목록 셀](https://wondesignstudio.github.io/roots/components/ListCell.md) — 한 항목의 설명과 동작을 연결합니다.
+- [PlayBadge · 재생 배지](https://wondesignstudio.github.io/roots/components/PlayBadge.md) — 영상임을 표시하고 재생 시간을 보여줍니다.
+- [SectionHeader · 섹션 제목](https://wondesignstudio.github.io/roots/components/SectionHeader.md) — 구역의 제목과 관련 행동을 묶습니다.
+- [Table · 데이터 표](https://wondesignstudio.github.io/roots/components/Table.md) — 여러 행의 값을 같은 기준으로 비교합니다.
+- [Thumbnail · 썸네일](https://wondesignstudio.github.io/roots/components/Thumbnail.md) — 정해진 비율로 미디어를 미리 보여줍니다.
+- [FallbackView · 빈 화면](https://wondesignstudio.github.io/roots/components/FallbackView.md) — 비어 있는 이유와 다음 행동을 안내합니다.
+- [PushBadge · 알림 배지](https://wondesignstudio.github.io/roots/components/PushBadge.md) — 새 알림 수 또는 유무를 표시합니다.
+- [Snackbar · 스낵바](https://wondesignstudio.github.io/roots/components/Snackbar.md) — 작업 결과와 되돌릴 행동을 함께 제공합니다.
+- [Toast · 토스트](https://wondesignstudio.github.io/roots/components/Toast.md) — 짧은 결과를 잠시 표시합니다.
+- [Loading · 로딩](https://wondesignstudio.github.io/roots/components/Loading.md) — 완료 시점을 모르는 작업의 대기를 알립니다.
+- [Skeleton · 스켈레톤](https://wondesignstudio.github.io/roots/components/Skeleton.md) — 불러올 항목의 자리를 미리 확보합니다.
+- [BottomNavigation · 하단 내비게이션](https://wondesignstudio.github.io/roots/components/BottomNavigation.md) — 모바일의 주요 목적지를 전환합니다.
+- [Category · 카테고리](https://wondesignstudio.github.io/roots/components/Category.md) — 같은 영역의 세부 분류를 고릅니다.
+- [PageCounter · 페이지 카운터](https://wondesignstudio.github.io/roots/components/PageCounter.md) — 전체 수와 현재 위치를 숫자로 표시합니다.
+- [Pagination · 페이지 이동](https://wondesignstudio.github.io/roots/components/Pagination.md) — 번호나 화살표로 결과 페이지를 이동합니다.
+- [PaginationDots · 페이지 표시 점](https://wondesignstudio.github.io/roots/components/PaginationDots.md) — 점으로 슬라이드 위치를 확인하고 이동합니다.
+- [ProgressTracker · 단계 표시](https://wondesignstudio.github.io/roots/components/ProgressTracker.md) — 작업 순서와 현재 단계를 보여줍니다.
+- [TopNavigation · 상단 내비게이션](https://wondesignstudio.github.io/roots/components/TopNavigation.md) — 화면 제목과 상위 이동을 한 줄에 둡니다.
+- [SegmentedControl · 세그먼트 컨트롤](https://wondesignstudio.github.io/roots/components/SegmentedControl.md) — 한 가지 표시 방식을 빠르게 고릅니다.
+- [Alert · 확인 경고창](https://wondesignstudio.github.io/roots/components/Alert.md) — 중요한 결정을 진행 전에 확인합니다.
+- [BottomSheet · 바텀 시트](https://wondesignstudio.github.io/roots/components/BottomSheet.md) — 화면 아래에서 보조 작업을 엽니다.
+- [Popup · 팝업](https://wondesignstudio.github.io/roots/components/Popup.md) — 현재 화면 안에서 짧은 작업에 집중합니다.
+- [Menu · 메뉴](https://wondesignstudio.github.io/roots/components/Menu.md) — 버튼에 연결된 명령 목록을 펼칩니다.
+- [Popover · 팝오버](https://wondesignstudio.github.io/roots/components/Popover.md) — 기준 버튼 가까이에 보충 설명을 펼칩니다.
+- [Tooltip · 툴팁](https://wondesignstudio.github.io/roots/components/Tooltip.md) — 마우스나 키보드로 접근할 때 짧은 설명을 제공합니다.
+- [Autocomplete · 자동완성](https://wondesignstudio.github.io/roots/components/Autocomplete.md) — 입력한 값과 일치하는 선택지를 제안합니다.
+- [CheckMark · 체크 마크](https://wondesignstudio.github.io/roots/components/CheckMark.md) — 읽음이나 확인 여부를 간결하게 표시합니다.
+- [DatePicker · 날짜 선택](https://wondesignstudio.github.io/roots/components/DatePicker.md) — 기기의 날짜 선택기로 날짜를 입력합니다.
+- [TimePicker · 시간 선택](https://wondesignstudio.github.io/roots/components/TimePicker.md) — 기기의 시간 선택기로 시각을 입력합니다.
+- [TextArea · 여러 줄 입력](https://wondesignstudio.github.io/roots/components/TextArea.md) — 여러 줄의 글을 작성하고 남은 길이를 확인합니다.
+- [FilterButton · 필터 버튼](https://wondesignstudio.github.io/roots/components/FilterButton.md) — 적용된 조건 수를 표시하고 필터를 엽니다.
+- [FramedStyle · 선택 프레임](https://wondesignstudio.github.io/roots/components/FramedStyle.md) — 관련 정보를 묶고 전체 영역을 선택합니다.
+- [Breadcrumb · 경로 탐색](https://wondesignstudio.github.io/roots/components/Breadcrumb.md) — 상위 페이지와 현재 위치를 보여 줍니다.
+- [Divider · 구분선](https://wondesignstudio.github.io/roots/components/Divider.md) — 관련된 두 영역의 경계를 표시합니다.
+- [RadioGroup · 라디오 그룹](https://wondesignstudio.github.io/roots/components/RadioGroup.md) — 여러 선택지 중 한 가지를 선택합니다.
+- [PasswordField · 비밀번호 입력](https://wondesignstudio.github.io/roots/components/PasswordField.md) — 입력을 가리고 필요할 때 내용을 확인합니다.
+- [FilePicker · 파일 선택](https://wondesignstudio.github.io/roots/components/FilePicker.md) — 기기의 파일을 선택하고 선택을 취소합니다.
+- [Link · 본문 링크](https://wondesignstudio.github.io/roots/components/Link.md) — 같은 사이트의 문서나 다른 웹페이지로 이동합니다.
+- [SkipLink · 본문 바로가기](https://wondesignstudio.github.io/roots/components/SkipLink.md) — 키보드 사용자가 반복되는 메뉴를 건너뛰고 본문으로 이동합니다.
+- [CheckboxGroup · 체크박스 그룹](https://wondesignstudio.github.io/roots/components/CheckboxGroup.md) — 서로 독립된 항목을 여러 개 선택합니다.
+- [DateRangePicker · 기간 입력](https://wondesignstudio.github.io/roots/components/DateRangePicker.md) — 시작일과 종료일을 함께 입력해 조회할 기간을 정합니다.
+- [WebHeader · 웹 헤더](https://wondesignstudio.github.io/roots/components/WebHeader.md) — 서비스 이름과 하위 메뉴를 한 줄에 둡니다. 좁은 영역에서는 메뉴 버튼으로 전환합니다.
+- [SideNavigation · 사이드 메뉴](https://wondesignstudio.github.io/roots/components/SideNavigation.md) — 그룹별로 펼치고 접을 수 있는 세로 메뉴입니다.
+- [InPageNavigation · 본문 목차](https://wondesignstudio.github.io/roots/components/InPageNavigation.md) — 본문 제목으로 이동하고 읽고 있는 위치를 표시합니다.
+- [Carousel · 캐러셀](https://wondesignstudio.github.io/roots/components/Carousel.md) — 카드나 이미지를 한 장씩 넘겨 봅니다.
+- [CoachMark · 단계별 안내](https://wondesignstudio.github.io/roots/components/CoachMark.md) — 안내할 대상을 순서대로 강조하고 사용 방법을 설명합니다.
+- [VisuallyHidden · 화면 읽기용 문구](https://wondesignstudio.github.io/roots/components/VisuallyHidden.md) — 화면에 보이지 않는 설명을 보조 기술에 전달합니다.
+- [TagInput · 태그 입력](https://wondesignstudio.github.io/roots/components/TagInput.md) — 여러 검색어나 분류를 입력하고 하나씩 지웁니다.
+- [Calendar · 월간 달력](https://wondesignstudio.github.io/roots/components/Calendar.md) — 한 달의 일정과 선택할 수 없는 날짜를 함께 보여 줍니다.
+- [FileUpload · 파일 업로드](https://wondesignstudio.github.io/roots/components/FileUpload.md) — 파일별 전송 진행률을 확인하고 취소하거나 다시 시도합니다.
+- [DataGrid · 데이터 그리드](https://wondesignstudio.github.io/roots/components/DataGrid.md) — 열을 정렬하고 행을 선택하거나 수정합니다. 좁은 화면에서는 항목별로 열 이름을 표시합니다.

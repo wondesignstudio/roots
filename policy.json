@@ -1,0 +1,100 @@
+{
+  "radius": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    999
+  ],
+  "stroke": [
+    1,
+    2,
+    4
+  ],
+  "weights": [
+    400,
+    500,
+    550,
+    600,
+    650,
+    700,
+    750,
+    800
+  ],
+  "controlSizes": {
+    "small": 32,
+    "medium": 40,
+    "large": 48,
+    "xlarge": 56
+  },
+  "layout": {
+    "header": 72,
+    "headerCompact": 64,
+    "rail": 260,
+    "railCompact": 228,
+    "content": 1200,
+    "reading": 820,
+    "preview": 440,
+    "previewNarrow": 216,
+    "sheet": 640
+  },
+  "space": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    36,
+    40,
+    48,
+    56,
+    64,
+    72,
+    80,
+    96
+  ],
+  "unit": "px",
+  "integerLengths": true,
+  "motion": {
+    "feedback": {
+      "duration": 160,
+      "easing": "ease-out"
+    },
+    "layout": {
+      "duration": 280,
+      "easing": "cubic-bezier(0, 0, 0, 1)"
+    },
+    "spin": {
+      "duration": 800,
+      "easing": "linear"
+    }
+  },
+  "reducedMotion": "Respect prefers-reduced-motion. Preserve state across updates.",
+  "color": "Use neutral roles for Roots UI. Choose palette primitives for media, charts or product branding. Pair states with labels, icons and contrast.",
+  "stackSpace": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32
+  ],
+  "spacing": "Use var(--roots-space-N), zero, or auto on margin only",
+  "forbid": [
+    "negative spacing",
+    "inline styles",
+    "!important",
+    "decimal CSS values"
+  ],
+  "check": "roots-check src"
+}
