@@ -6,7 +6,7 @@
 
 ## AI에 바로 전달하기
 
-> https://wondesignstudio.github.io/roots/llms-full.txt 를 읽고 Roots로 알림 설정 화면을 만들어 줘. 기존 브랜드를 유지하고 SettingsPage 예제에서 시작해 줘. 모바일과 데스크톱에서 저장 실패와 재시도까지 확인해 줘.
+> https://raw.githubusercontent.com/wondesignstudio/roots/main/public/llms-full.txt 를 읽고 Roots로 알림 설정 화면을 만들어 줘. 기존 브랜드를 유지하고 SettingsPage 예제에서 시작해 줘. 모바일과 데스크톱에서 저장 실패와 재시도까지 확인해 줘.
 
 웹을 읽지 못하는 도구에는 [통합 TXT](public/llms-full.txt)를 첨부하세요. [전체 자료 ZIP](https://wondesignstudio.github.io/roots/roots-ai-0.9.0.zip)에는 예제, 규격, 원본 JSON과 사용 문서가 포함됩니다. 코드 도구에서는 [선택적 Roots 스킬](skills/roots/SKILL.md)을 사용할 수 있습니다.
 
