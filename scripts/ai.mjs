@@ -1,10 +1,10 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-const { version, components } = JSON.parse(
+const { version, components, install } = JSON.parse(
   readFileSync("public/registry.json"),
 );
 const url = "https://wondesignstudio.github.io/roots/";
 const repo = "https://github.com/wondesignstudio/roots";
-const install = `npm install ${repo}/releases/download/v${version}/roots-ui-${version}.tgz`;
+
 const lines = [
   "# Roots " + version,
   "",
@@ -53,7 +53,7 @@ for (const c of components) {
       c.example,
       "```",
       "",
-      `[동작 확인](${url}${c.url}) · [원본과 타입](${repo}/blob/v${version}/${c.source}) · [규격](${url}policy.json)`,
+      `[동작 확인](${url}${c.url}) · [원본과 타입](${repo}/blob/main/${c.source}) · [규격](${url}policy.json)`,
       "",
     ].join("\n"),
   );

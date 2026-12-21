@@ -45,6 +45,7 @@ export const labels = [
   "완성 화면",
 ];
 export const version = registry.version;
+export const install = registry.install;
 export const pages = [
   ["start", "시작하기"],
   ["foundation", "파운데이션"],

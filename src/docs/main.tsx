@@ -43,6 +43,7 @@ import {
   items,
   layers,
   version,
+  install,
   pages,
   match,
   slug,
@@ -814,12 +815,6 @@ const aiUrl =
 const brief =
   aiUrl +
   "\n\n이 문서의 Roots 컴포넌트와 토큰으로 요청한 화면을 만들어 줘. 프로젝트의 기존 브랜드와 동작을 유지하고, 모바일과 데스크톱에서 확인해 줘.";
-const install =
-  "npm install https://github.com/wondesignstudio/roots/releases/download/v" +
-  version +
-  "/roots-ui-" +
-  version +
-  ".tgz";
 function GuideActions() {
   const notify = useContext(Feedback);
   const [manual, setManual] = useState(false);

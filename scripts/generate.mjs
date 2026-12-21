@@ -1,4 +1,9 @@
-import { writeFileSync as write, readFileSync as read } from "node:fs";
+import { createHash } from "node:crypto";
+import {
+  writeFileSync as write,
+  readFileSync as read,
+  readdirSync,
+} from "node:fs";
 import {
   themes,
   palette,
@@ -271,8 +276,34 @@ for (const item of all) {
   if (item.dependsOn.some((d) => !all.find((a) => a.name === d)))
     throw Error("unknown dependency " + item.name);
 }
+// Immutable file names keep lockfiles valid when the design changes.
+const hash = createHash("sha256");
+for (const path of [
+  "package.json",
+  "package-lock.json",
+  "index.html",
+  "DESIGN.md",
+  "WEB-COVERAGE.md",
+  "README.md",
+  "AGENTS.md",
+  "HANDOFF.md",
+  "public/mark.svg",
+  ...["src", "scripts"].flatMap((dir) =>
+    readdirSync(dir, { recursive: true, withFileTypes: true })
+      .filter((e) => e.isFile() && /\.(css|tsx?|mjs|json)$/.test(e.name))
+      .map((e) => e.parentPath + "/" + e.name),
+  ),
+].sort()) {
+  hash.update(path).update("\0").update(read(path)).update("\0");
+}
+const revision = hash.digest("hex").slice(0, 16);
 save("registry", {
   version,
+  revision,
+  install:
+    "npm install https://wondesignstudio.github.io/roots/roots-ui-" +
+    revision +
+    ".tgz",
   package: "@roots/ui",
   coverage: {
     source,

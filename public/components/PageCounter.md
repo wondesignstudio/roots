@@ -19,4 +19,4 @@ export default function Example() {
 }
 ```
 
-[동작 확인](https://wondesignstudio.github.io/roots/#/PageCounter) · [원본과 타입](https://github.com/wondesignstudio/roots/blob/v0.9.0/src/kit/navigation.tsx) · [규격](https://wondesignstudio.github.io/roots/policy.json)
+[동작 확인](https://wondesignstudio.github.io/roots/#/PageCounter) · [원본과 타입](https://github.com/wondesignstudio/roots/blob/main/src/kit/navigation.tsx) · [규격](https://wondesignstudio.github.io/roots/policy.json)
