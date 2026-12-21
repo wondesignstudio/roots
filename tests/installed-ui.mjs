@@ -137,7 +137,12 @@ export async function checkInstalledUi(cwd, p) {
       } else if (["Toast", "Snackbar"].includes(name)) {
         const msg = p.locator(".roots-floating");
         await msg.waitFor();
-        if (name === "Snackbar") await msg.getByText("실행 취소").click();
+        if (name === "Snackbar") {
+          const rect = await msg.boundingBox();
+          assert.equal(rect.width, Math.min(440, width - 32));
+          assert.equal(rect.x, (width - rect.width) / 2);
+          await msg.getByText("실행 취소").click();
+        }
         await msg.waitFor({ state: "hidden" });
       } else {
         const popup = p.locator(".roots-fly,.roots-tip");

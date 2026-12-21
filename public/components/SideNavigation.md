@@ -1,6 +1,6 @@
 # SideNavigation · 사이드 메뉴
 
-Roots 0.10.2 · Organisms · Roots
+Roots 0.10.3 · Organisms · Roots
 
 그룹별로 펼치고 접을 수 있는 세로 메뉴입니다. 현재 경로에 해당하는 그룹을 자동으로 펼칩니다. 모바일에서는 서랍 안에 넣고 닫을 때 초점을 돌려주세요.
 

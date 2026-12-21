@@ -129,6 +129,7 @@ function FloatingMessage({
   return (
     <div
       className="roots-floating"
+      data-snackbar={!!actionLabel || undefined}
       onMouseEnter={() => pause(true)}
       onMouseLeave={() => pause(false)}
       onFocus={() => pause(true)}
@@ -141,7 +142,7 @@ function FloatingMessage({
     >
       <span role="status">{message}</span>
       {actionLabel && (
-        <>
+        <div className="roots-snackbar-actions">
           <TextButton
             label={actionLabel}
             onAction={() => {
@@ -152,7 +153,7 @@ function FloatingMessage({
           <IconButton label="알림 닫기" onAction={close}>
             <X size={16} aria-hidden />
           </IconButton>
-        </>
+        </div>
       )}
     </div>
   );

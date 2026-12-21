@@ -244,7 +244,7 @@ save("policy", {
   reducedMotion:
     "Respect prefers-reduced-motion. Preserve state across updates.",
   color:
-    "Use deep navy and cool gray roles for Roots UI. Never use pure black, even in shadows or scrims. Choose palette primitives for media, charts or product branding. Pair states with labels, icons and contrast.",
+    "Use near-black, low-saturation navy and cool gray roles for Roots UI. Never use pure black, even in shadows or scrims. Choose palette primitives for media, charts or product branding. Pair states with labels, icons and contrast.",
   stackSpace,
   spacing: "Use var(--roots-space-N), zero, or auto on margin only",
   forbid: [

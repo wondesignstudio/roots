@@ -1,6 +1,6 @@
 # SettingsPage · 알림 설정 화면
 
-Roots 0.10.2 · Pages · Roots
+Roots 0.10.3 · Pages · Roots
 
 설정 변경부터 저장과 재시도까지 연결합니다. 저장이 끝난 뒤에만 성공 메시지를 표시하세요.
 

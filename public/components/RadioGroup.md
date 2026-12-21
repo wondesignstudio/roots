@@ -1,6 +1,6 @@
 # RadioGroup · 라디오 그룹
 
-Roots 0.10.2 · Molecules · Roots
+Roots 0.10.3 · Molecules · Roots
 
 여러 선택지 중 한 가지를 선택합니다. 한 그룹에 같은 입력 이름을 사용하고 별도 그룹은 구분하세요.
 

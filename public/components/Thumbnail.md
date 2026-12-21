@@ -1,6 +1,6 @@
 # Thumbnail · 썸네일
 
-Roots 0.10.2 · Atoms · Contents
+Roots 0.10.3 · Atoms · Contents
 
 정해진 비율로 미디어를 미리 보여줍니다. 16:9, 4:3, 1:1 가운데 한 비율을 고릅니다. src를 생략하거나 불러오지 못하면 쿨그레이 바탕에 이미지 아이콘을 표시합니다.
 

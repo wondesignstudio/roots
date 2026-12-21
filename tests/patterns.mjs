@@ -529,8 +529,28 @@ try {
     await field.press("Escape");
     assert.equal(await field.getAttribute("aria-expanded"), "false");
     await goto("Snackbar");
-    await check(ui.locator(".roots-floating"));
-    await ui.getByText("실행 취소").click();
+    const snack = ui.locator(".roots-floating");
+    await check(snack);
+    const short = await snack.boundingBox();
+    assert.equal(short.width, Math.min(440, (await ui.boundingBox()).width));
+    for (const text of [
+      "목록에서 삭제했어요",
+      "선택한 수영장 목록에서 3곳을 삭제했어요. 실행 취소를 누르면 목록에 다시 추가됩니다.",
+      "x".repeat(120),
+    ]) {
+      await p.fill("#ctl-message", text);
+      await snack.getByText(text, { exact: true }).waitFor();
+      const [a, c] = await Promise.all([
+        ui.getByRole("button", { name: "실행 취소" }).boundingBox(),
+        ui.getByLabel("알림 닫기").boundingBox(),
+      ]);
+      assert.equal(a.y + a.height / 2, c.y + c.height / 2);
+      assert.equal(c.x + c.width, short.x + short.width - 16);
+      assert.ok(await snack.evaluate((e) => e.scrollWidth <= e.clientWidth));
+      if (text.length > 30)
+        assert.ok(a.y >= (await ui.getByRole("status").boundingBox()).y + 24);
+    }
+    await ui.getByRole("button", { name: "실행 취소" }).click();
     await p.getByText("작업을 되돌렸어요.").waitFor();
     await goto("Toast");
     await p.selectOption("#ctl-duration", "2000");

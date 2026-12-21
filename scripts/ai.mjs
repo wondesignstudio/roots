@@ -14,7 +14,7 @@ const lines = [
   install,
   "",
   "Start from the closest screen or component below. Each Markdown file includes its React example, usage, dependencies and accessibility notes. Read the installed lib/*.d.ts for actual props. Registry controls are demo values. Replace sample storage, uploads and handlers with product logic.",
-  "Use Stack or approved spacing tokens. Avoid fractional lengths, negative spacing, inline styles and !important. Use deep navy and cool gray UI roles (never pure black, including shadows and scrims), shared motion and reduced motion. Preserve keyboard focus. Check mobile, desktop and error states. Run npx --no-install roots-check src on the adopted paths.",
+  "Use Stack or approved spacing tokens. Avoid fractional lengths, negative spacing, inline styles and !important. Use near-black, low-saturation navy and cool gray UI roles (never pure black, including shadows and scrims), shared motion and reduced motion. Preserve keyboard focus. Check mobile, desktop and error states. Run npx --no-install roots-check src on the adopted paths.",
   "",
   ...[
     "policy.json",

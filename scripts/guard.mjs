@@ -84,7 +84,9 @@ export function inspectCSS(source, file = "input.css") {
     }
     if (p === "font" && v !== "inherit")
       report(d, "font 단축 속성 대신 서체와 행간 토큰 사용");
-    if (numbers.test(v)) report(d, "소수점 금지");
+    // A hex color such as #0e1015 is not scientific notation.
+    if (numbers.test(v.replace(/#[\da-f]{3,8}\b/gi, "")))
+      report(d, "소수점 금지");
     if (
       p.startsWith("--roots-") &&
       /^(?:space|height|font|radius|stroke|duration|ease)-/.test(

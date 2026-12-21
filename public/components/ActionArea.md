@@ -1,6 +1,6 @@
 # ActionArea · 행동 영역
 
-Roots 0.10.2 · Molecules · Actions
+Roots 0.10.3 · Molecules · Actions
 
 서로 관련된 행동을 한 영역에 모읍니다. 짧은 동작은 나란히 배치하고 문구가 길면 세로로 쌓으세요.
 

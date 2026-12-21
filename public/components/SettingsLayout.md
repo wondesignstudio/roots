@@ -1,6 +1,6 @@
 # SettingsLayout · 설정 레이아웃
 
-Roots 0.10.2 · Templates · Roots
+Roots 0.10.3 · Templates · Roots
 
 제목과 내용, 하단 행동 영역을 배치합니다. 같은 구조에 제품별 설정과 행동을 넣으세요.
 

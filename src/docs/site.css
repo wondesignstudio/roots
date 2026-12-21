@@ -1159,6 +1159,14 @@ dialog::backdrop {
   display: flex;
   gap: var(--roots-space-8);
 }
+.sample .bubble:has(b) {
+  width: 100%;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.sample .bubble b {
+  margin-inline-start: auto;
+}
 .sample .roots-floating,
 .sample .roots-skeleton,
 .sample .roots-spin {

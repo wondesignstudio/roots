@@ -1,6 +1,6 @@
 # PaginationDots · 페이지 표시 점
 
-Roots 0.10.2 · Molecules · Navigations
+Roots 0.10.3 · Molecules · Navigations
 
 점으로 슬라이드 위치를 확인하고 이동합니다. 짧은 갤러리에 사용하세요.
 

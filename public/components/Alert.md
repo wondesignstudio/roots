@@ -1,6 +1,6 @@
 # Alert · 확인 경고창
 
-Roots 0.10.2 · Organisms · Feedback
+Roots 0.10.3 · Organisms · Feedback
 
 중요한 결정을 진행 전에 확인합니다. 행동의 결과를 구체적으로 설명하세요.
 

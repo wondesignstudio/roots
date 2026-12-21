@@ -1,6 +1,6 @@
 # Button · 버튼
 
-Roots 0.10.2 · Atoms · Actions
+Roots 0.10.3 · Atoms · Actions
 
 누르면 작업을 실행합니다. 가장 중요한 행동 하나에 채움 버튼을 쓰세요. 같은 영역의 다른 행동은 약하게 표시하세요.
 

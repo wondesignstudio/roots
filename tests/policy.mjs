@@ -75,7 +75,7 @@ const lightness = (value) =>
     );
   }, 0);
 const floor = themes.dark.canvas;
-assert.equal(floor, "#0f1b30");
+assert.equal(floor, "#0e1015");
 const themeTokens = JSON.parse(
   readFileSync("public/tokens.json", "utf8"),
 ).color;
@@ -85,7 +85,10 @@ for (const [mode, roles] of Object.entries(themes)) {
     const [r, g, b] = channels(value);
     assert.ok(
       value === "#ffffff" ||
-        (r < g && g < b && b - r <= 48 && lightness(value) >= lightness(floor)),
+        (r < g &&
+          g < b &&
+          b - r <= (r < 100 ? 20 : 48) &&
+          lightness(value) >= lightness(floor)),
       mode + " " + key + " 네이비·쿨그레이 규격",
     );
     assert.equal(themeTokens[mode][key].$value.hex, value);
@@ -119,7 +122,7 @@ assert.ok(
 );
 assert.deepEqual(
   inspectCSS(
-    "a{color:var(--roots-ink);background:url(#000);border-color:#0f1b30}",
+    "a{color:var(--roots-ink);background:url(#000);border-color:#0e1015}",
   ),
   [],
 );

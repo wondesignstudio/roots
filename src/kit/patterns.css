@@ -699,10 +699,31 @@ body:has(.roots-dialog[open]) {
   flex-wrap: wrap;
   box-shadow: var(--roots-shadow-overlay);
 }
-.roots-floating > .roots-btn {
+.roots-floating[data-snackbar] {
+  justify-content: flex-end;
+  width: min(440px, calc(100vw - var(--roots-space-32)));
+  max-width: 100%;
+  line-height: var(--roots-height-24);
+}
+.roots-floating[data-snackbar] > [role="status"] {
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+}
+.roots-snackbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--roots-space-8);
+  max-width: 100%;
+  flex: none;
+}
+.roots-snackbar-actions > .roots-btn {
+  min-height: var(--roots-control-medium);
   color: var(--roots-surface);
 }
-.roots-floating > .roots-btn:hover:enabled {
+.roots-snackbar-actions > .roots-btn:focus-visible {
+  outline-color: var(--roots-surface);
+}
+.roots-snackbar-actions > .roots-btn:hover:enabled {
   color: var(--roots-ink);
 }
 .roots-anchor,

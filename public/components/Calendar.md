@@ -1,6 +1,6 @@
 # Calendar · 월간 달력
 
-Roots 0.10.2 · Organisms · Roots
+Roots 0.10.3 · Organisms · Roots
 
 한 달의 일정과 선택할 수 없는 날짜를 함께 보여 줍니다. 날짜는 현지 기준 YYYY-MM-DD로 입력하세요. min과 max로 범위를, blocked로 제외일을 정합니다.
 
