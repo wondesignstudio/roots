@@ -1,6 +1,6 @@
 # TextArea · 여러 줄 입력
 
-Roots 0.10.1 · Atoms · Selection And Input
+Roots 0.10.2 · Atoms · Selection And Input
 
 여러 줄의 글을 작성하고 남은 길이를 확인합니다. 긴 답변과 설명에 적절한 줄 수를 지정하세요.
 

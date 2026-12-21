@@ -189,6 +189,13 @@ function luminance(hex: string) {
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
+const navyHex = t.color.light.ink.$value.hex;
+const navyLight = luminance(navyHex);
+function navyContrast(light: number) {
+  return (
+    (Math.max(light, navyLight) + 0.05) / (Math.min(light, navyLight) + 0.05)
+  );
+}
 const swatches = entries(t.palette);
 const levels = Object.keys(t.palette.blue);
 function Spectrum() {
@@ -221,7 +228,7 @@ function Spectrum() {
             흰 글자 <b>{(1.05 / (light + 0.05)).toFixed(2)} ∶ 1</b>
           </span>
           <span>
-            검은 글자 <b>{((light + 0.05) / 0.05).toFixed(2)} ∶ 1</b>
+            네이비 글자 <b>{navyContrast(light).toFixed(2)} ∶ 1</b>
           </span>
         </div>
       </div>
@@ -291,7 +298,11 @@ function Spectrum() {
                       size={16}
                       strokeWidth={3}
                       aria-hidden
-                      className={luminance(hex) > 0.18 ? "on-light" : "on-dark"}
+                      className={
+                        navyContrast(light) >= 1.05 / (light + 0.05)
+                          ? "on-light"
+                          : "on-dark"
+                      }
                     />
                   )}
                 </button>
@@ -319,13 +330,16 @@ function Color() {
     >
       <Spectrum />
       <p className="rule-text">
-        50~100은 옅은 배경, 200~400은 그래프 면과 구분선, 500~900은 강조 요소에
-        적합합니다. 글자를 올릴 때는 실제 배경과의 명암비를 확인하세요. 팔레트
-        값은 테마를 바꿔도 유지됩니다.
+        명암비는 흰색과 라이트 테마의 본문색({navyHex.toUpperCase()})으로
+        계산합니다. 50~100은 옅은 배경, 200~400은 그래프 면과 구분선, 500~900은
+        강조 요소에 적합합니다. 글자를 올릴 때는 실제 배경과의 명암비를
+        확인하세요. 팔레트 값은 테마를 바꿔도 유지됩니다.
       </p>
       <h3>화면 역할별 색상</h3>
       <p>
-        기본 UI의 바탕, 글자, 경계선은 아래 역할에 맞춰 테마별로 바뀝니다.
+        가장 어두운 색은 짙은 네이비(
+        {t.color.dark.canvas.$value.hex.toUpperCase()})입니다. 회색은 쿨그레이를
+        사용합니다. 그림자와 팝업 뒤 배경에도 네이비에 투명도를 적용합니다.
         성공과 오류에는 아이콘과 설명을 함께 표시하세요.
       </p>
       <div className="palette">

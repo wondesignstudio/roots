@@ -1014,7 +1014,7 @@ function Guide({ ai }: { ai: boolean }) {
             <Link href={coverage.source} newTab>
               Montage 공개 목록
             </Link>
-            의 {coverage.count}개 항목을 Roots의 무채색, 간격, 모션 규칙에 맞춰
+            의 {coverage.count}개 항목을 Roots의 색상, 간격, 모션 규칙에 맞춰
             구현했습니다. 현재 웹용 기본 동작을 제공합니다. 검색에서 양쪽 이름을
             사용할 수 있습니다.
           </p>
@@ -1053,9 +1053,10 @@ function Guide({ ai }: { ai: boolean }) {
           />
           <h2>제품 색상 선택</h2>
           <p>
-            기본 화면에는 테마를 따라가는 역할별 색상을 씁니다. 그림이나
-            차트에는 <a href="#/foundation/color">컬러 팔레트</a>에서 색을
-            선택해 복사하세요. 아래처럼 시리즈마다 이름과 색을 함께 지정합니다.
+            기본 화면에는 짙은 네이비와 쿨그레이 역할 토큰을 씁니다. 그림자와
+            팝업 뒤 배경에도 순수 검정을 쓰지 않습니다. 그림이나 차트에는{" "}
+            <a href="#/foundation/color">컬러 팔레트</a>에서 색을 선택해
+            복사하세요. 아래처럼 시리즈마다 이름과 색을 함께 지정합니다.
           </p>
           <Block value={".series-sales { fill: var(--roots-teal-600) }"} />
           <h2>규격 검사</h2>

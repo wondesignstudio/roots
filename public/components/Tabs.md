@@ -1,6 +1,6 @@
 # Tabs · 탭
 
-Roots 0.10.1 · Molecules · Navigations
+Roots 0.10.2 · Molecules · Navigations
 
 같은 맥락의 내용을 전환합니다. 같은 화면에서 관련 정보를 나눌 때 사용하세요.
 

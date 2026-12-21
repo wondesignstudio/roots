@@ -1,6 +1,6 @@
 # SearchField · 검색 필드
 
-Roots 0.10.1 · Molecules · Selection And Input
+Roots 0.10.2 · Molecules · Selection And Input
 
 검색어를 입력하고 한 번에 지웁니다. onSearch로 목록을 걸러내고 결과 수를 함께 표시하세요.
 

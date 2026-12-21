@@ -1,6 +1,6 @@
 # DataGrid · 데이터 그리드
 
-Roots 0.10.1 · Organisms · Roots
+Roots 0.10.2 · Organisms · Roots
 
 열을 정렬하고 행을 선택하거나 수정합니다. 좁은 화면에서는 항목별로 열 이름을 표시합니다. 수정은 onRowsChange로, 선택은 onSelectionChange로 받습니다. 선택 키는 정렬 전 행 번호이므로 원본 순서가 바뀌면 key를 갱신하세요.
 

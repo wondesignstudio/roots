@@ -22,6 +22,28 @@ const space =
   /^(?:(?:scroll-)?(?:padding|margin)(?:-|$)|(?:grid-)?(?:(?:row|column)-)?gap$|border-spacing$|outline-offset$)/;
 const numbers =
   /(?:^|[^\w-])[-+]?(?:\d*\.\d+|\d+[eE][+-]?\d+)(?:[a-z%]+)?(?![\w-])/i;
+function isBlack(value) {
+  let found = false;
+  parse(value).walk((n) => {
+    if (
+      n.type === "word" &&
+      /^(?:black|#000(?:[0-9a-f]|000(?:[0-9a-f]{2})?)?)$/i.test(n.value)
+    )
+      found = true;
+    if (n.type !== "function") return;
+    if (n.value.toLowerCase() === "url") return false;
+    const args = n.nodes.filter((x) => x.type === "word").map((x) => x.value);
+    const zero = (x) => /^0+(?:\.0+)?%?$/.test(x);
+    if (
+      /^rgba?$/i.test(n.value) &&
+      args.length >= 3 &&
+      args.slice(0, 3).every(zero)
+    )
+      found = true;
+    if (/^hsla?$/i.test(n.value) && zero(args[2])) found = true;
+  });
+  return found;
+}
 export function inspectCSS(source, file = "input.css") {
   const errors = [];
   function report(node, why) {
@@ -42,6 +64,13 @@ export function inspectCSS(source, file = "input.css") {
   root.walkDecls((d) => {
     const p = d.prop.toLowerCase(),
       v = d.value;
+    if (
+      /^(?:--|color$|background|outline|border|box-shadow|text-shadow|fill|stroke|filter|caret-color|accent-color|text-decoration|stop-color)/.test(
+        p,
+      ) &&
+      isBlack(v)
+    )
+      report(d, "순수 검정 대신 네이비 역할 토큰 사용");
     if (/^(?:transition|animation)(?:-|$)/.test(p)) {
       if (
         /(?:^|[\s,])\d+(?:ms|s)\b/i.test(v) ||
@@ -129,6 +158,8 @@ export function inspectJS(source, file = "input.tsx") {
             Number(literal) > 32));
       const bad =
         invalidSpace ||
+        (/^(?:fill|stroke|stopColor|color|backgroundColor)$/.test(prop) &&
+          isBlack(value.replace(/[{}"']/g, ""))) ||
         prop === "style" ||
         (/^(size|width|height|strokeWidth|rx|ry|gap|padding|margin)$/.test(
           prop,

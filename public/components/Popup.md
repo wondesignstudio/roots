@@ -1,6 +1,6 @@
 # Popup · 팝업
 
-Roots 0.10.1 · Organisms · Presentation
+Roots 0.10.2 · Organisms · Presentation
 
 현재 화면 안에서 짧은 작업에 집중합니다. 제목과 본문, 행동을 한데 배치하세요.
 

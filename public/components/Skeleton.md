@@ -1,6 +1,6 @@
 # Skeleton · 스켈레톤
 
-Roots 0.10.1 · Atoms · Loading
+Roots 0.10.2 · Atoms · Loading
 
 불러올 항목의 자리를 미리 확보합니다. 본문의 실제 줄 수와 구조에 맞추세요.
 

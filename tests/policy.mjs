@@ -1,6 +1,14 @@
 import { inspectCSS, inspectJS } from "../scripts/guard.mjs";
 import assert from "node:assert/strict";
 for (const rule of [
+  "color:#000",
+  "background:#000000",
+  "fill:black",
+  "box-shadow:0 0 0 #0005",
+  "outline:solid #00000033",
+  "--shade:rgb(0 0 0 / 20%)",
+  "color:rgba(0,0,0,1)",
+  "color:hsl(210 20% 0%)",
   "font:12px/17px sans-serif",
   "padding:5px",
   "transition: transform 90ms ease",
@@ -35,6 +43,8 @@ assert.deepEqual(
   [],
 );
 for (const jsx of [
+  '<path fill="#000"/>',
+  '<svg stroke={"black"}/>',
   "<Stack padding={36}/>",
   "<Stack gap={7}/>",
   "<Stack gap={-4}/>",
@@ -48,35 +58,72 @@ console.log("정상 규격 허용 및 규격 위반 차단 확인");
 
 assert.deepEqual(inspectJS("<Stack padding={24} gap={0} />"), []);
 
-import { themes } from "../scripts/tokens.mjs";
+import { themes, effects } from "../scripts/tokens.mjs";
 import { readFileSync } from "node:fs";
-for (const [mode, palette] of Object.entries(themes)) {
-  for (const [key, value] of Object.entries(palette)) {
-    assert.match(
-      value,
-      /^#([0-9a-f]{2})\1\1$/i,
-      mode + " " + key + " 무채색 규격",
+const channels = (value) =>
+  value
+    .slice(1)
+    .match(/../g)
+    .map((c) => parseInt(c, 16));
+const lightness = (value) =>
+  channels(value).reduce((sum, c, i) => {
+    const n = c / 255;
+    return (
+      sum +
+      [0.2126, 0.7152, 0.0722][i] *
+        (n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4)
+    );
+  }, 0);
+const floor = themes.dark.canvas;
+assert.equal(floor, "#0f1b30");
+const themeTokens = JSON.parse(
+  readFileSync("public/tokens.json", "utf8"),
+).color;
+for (const [mode, roles] of Object.entries(themes)) {
+  for (const [key, value] of Object.entries(roles)) {
+    assert.match(value, /^#[0-9a-f]{6}$/);
+    const [r, g, b] = channels(value);
+    assert.ok(
+      value === "#ffffff" ||
+        (r < g && g < b && b - r <= 48 && lightness(value) >= lightness(floor)),
+      mode + " " + key + " 네이비·쿨그레이 규격",
+    );
+    assert.equal(themeTokens[mode][key].$value.hex, value);
+  }
+  for (const [fg, bg] of [
+    ["ink", "canvas"],
+    ["muted", "canvas"],
+    ["muted", "surface"],
+    ["onAction", "action"],
+    ["onAction", "pressed"],
+    ["danger", "dangerSoft"],
+    ["success", "successSoft"],
+    ["warning", "warningSoft"],
+    ["edge", "surface"],
+  ]) {
+    const a = lightness(roles[fg]),
+      b = lightness(roles[bg]);
+    assert.ok(
+      (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >=
+        (fg === "edge" ? 3 : 4.5),
+      mode + " " + fg + "/" + bg,
     );
   }
 }
-for (const file of [
-  "src/docs/site.css",
-  "src/docs/foundation.css",
-  "src/kit/style.css",
-  "src/kit/patterns.css",
-  "src/docs/Samples.tsx",
-  "public/mark.svg",
-]) {
-  const text = readFileSync(file, "utf8");
-  for (const [hex] of text.matchAll(/#[0-9a-f]{3,8}\b/gi)) {
-    const step = hex.length <= 5 ? 1 : 2;
-    const channels = [0, 1, 2].map((i) =>
-      hex.slice(1 + step * i, 1 + step * (i + 1)),
-    );
-    assert.equal(new Set(channels).size, 1, file + " " + hex);
-  }
-}
-console.log("Roots 무채색 토큰과 UI 색상 확인");
+for (const name of ["shadowLow", "shadowRaised", "shadowOverlay", "scrim"])
+  assert.equal(effects[name].slice(-9, -2), floor);
+assert.ok(
+  readFileSync("public/mark.svg", "utf8").includes(
+    'fill="' + themes.light.ink + '"',
+  ),
+);
+assert.deepEqual(
+  inspectCSS(
+    "a{color:var(--roots-ink);background:url(#000);border-color:#0f1b30}",
+  ),
+  [],
+);
+console.log("네이비·쿨그레이 토큰, 그림자, 글자 대비와 마크 확인");
 
 // Enforce the library policy on the reference site as well.
 import postcss from "postcss";

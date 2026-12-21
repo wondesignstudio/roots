@@ -688,3 +688,22 @@
     border: var(--roots-stroke-2) dashed CanvasText;
   }
 }
+
+/* Keep the native date/time picker hit target. Only tint the indicator. */
+@supports (mask-image: url("")) and
+  selector(input::-webkit-calendar-picker-indicator) {
+  @media (forced-colors: none) {
+    .roots-picker::-webkit-calendar-picker-indicator {
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      padding: 0;
+      background: var(--roots-ink);
+      filter: none;
+      mask: var(--roots-picker-date) center / contain no-repeat;
+    }
+    .roots-picker[type="time"]::-webkit-calendar-picker-indicator {
+      mask-image: var(--roots-picker-time);
+    }
+  }
+}

@@ -72,7 +72,7 @@ section{min-width:0;padding:20px;background:var(--roots-surface);border-radius:1
 .map:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(155deg,transparent 40%,#beddf6 40% 54%,transparent 54%)}
 .map[data-zoom=true]{background-size:160% 160%;background-position:center;justify-content:space-between;padding-inline:16px}
 [role=status]{font-size:14px;color:var(--roots-muted);min-height:24px;margin-top:8px}
-#BarChart figure{padding-inline:0}dialog{width:min(360px,calc(100% - 32px));color:inherit;border:none;border-radius:16px;padding:24px}dialog::backdrop{background:rgb(0 0 0 / 40%)}dialog ol{max-height:40vh;overflow:auto;padding-inline-start:28px}dialog .small{width:100%}
+#BarChart figure{padding-inline:0}dialog{width:min(360px,calc(100% - 32px));color:inherit;background:var(--roots-surface);border:none;border-radius:16px;padding:24px}dialog::backdrop{background:var(--roots-scrim)}dialog ol{max-height:40vh;overflow:auto;padding-inline-start:28px}dialog .small{width:100%}
 #GoogleSignInButton select{margin-bottom:16px}.blue{--product-data-accent:var(--primary1,#006aff)}
 `;
 const content = `<main class="blue">

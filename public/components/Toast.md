@@ -1,6 +1,6 @@
 # Toast · 토스트
 
-Roots 0.10.1 · Molecules · Feedback
+Roots 0.10.2 · Molecules · Feedback
 
 짧은 결과를 잠시 표시합니다. 복사 완료처럼 추가 조작이 필요 없는 결과에 사용하세요.
 

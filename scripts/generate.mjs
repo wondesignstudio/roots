@@ -1,3 +1,6 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { CalendarDays, Clock } from "lucide-react";
 import { createHash } from "node:crypto";
 import {
   writeFileSync as write,
@@ -158,6 +161,19 @@ tokens.googleSignIn = Object.fromEntries(
       return [k, { $type: "string", $value: v }];
     }),
 );
+// Alpha masks share the editable library's 20px icons. The host field supplies the color.
+for (const [name, icon] of [
+  ["date", CalendarDays],
+  ["time", Clock],
+]) {
+  const svg = renderToStaticMarkup(
+    createElement(icon, { size: 20, color: "#fff" }),
+  );
+  dims["picker-" + name] =
+    'url("data:image/svg+xml;base64,' +
+    Buffer.from(svg).toString("base64") +
+    '")';
+}
 css = ":root {\n" + cssVars(dims) + "\n}\n" + css;
 let specimens = "";
 for (const { size, height, weight } of tokens.typography) {
@@ -228,7 +244,7 @@ save("policy", {
   reducedMotion:
     "Respect prefers-reduced-motion. Preserve state across updates.",
   color:
-    "Use neutral roles for Roots UI. Choose palette primitives for media, charts or product branding. Pair states with labels, icons and contrast.",
+    "Use deep navy and cool gray roles for Roots UI. Never use pure black, even in shadows or scrims. Choose palette primitives for media, charts or product branding. Pair states with labels, icons and contrast.",
   stackSpace,
   spacing: "Use var(--roots-space-N), zero, or auto on margin only",
   forbid: [

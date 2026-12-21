@@ -1,6 +1,6 @@
 # Menu · 메뉴
 
-Roots 0.10.1 · Molecules · Presentation
+Roots 0.10.2 · Molecules · Presentation
 
 버튼에 연결된 명령 목록을 펼칩니다. 항목을 고르면 선택한 동작을 실행합니다.
 
