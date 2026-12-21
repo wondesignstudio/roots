@@ -16,6 +16,10 @@
 .foundation-radius[data-value="16"] { border-radius: var(--roots-radius-16); }
 .foundation-radius[data-value="20"] { border-radius: var(--roots-radius-20); }
 .foundation-radius[data-value="24"] { border-radius: var(--roots-radius-24); }
+.foundation-radius[data-value="28"] { border-radius: var(--roots-radius-28); }
+.foundation-radius[data-value="32"] { border-radius: var(--roots-radius-32); }
+.foundation-radius[data-value="36"] { border-radius: var(--roots-radius-36); }
+.foundation-radius[data-value="40"] { border-radius: var(--roots-radius-40); }
 .foundation-radius[data-value="999"] { border-radius: var(--roots-radius-999); }
 .foundation-space[data-value="0"] { width: var(--roots-space-0); }
 .foundation-space[data-value="4"] { width: var(--roots-space-4); }

@@ -23,6 +23,10 @@
   --roots-radius-16: 16px;
   --roots-radius-20: 20px;
   --roots-radius-24: 24px;
+  --roots-radius-28: 28px;
+  --roots-radius-32: 32px;
+  --roots-radius-36: 36px;
+  --roots-radius-40: 40px;
   --roots-radius-999: 999px;
   --roots-font-12: 12px;
   --roots-font-13: 13px;
@@ -31,9 +35,11 @@
   --roots-font-16: 16px;
   --roots-font-18: 18px;
   --roots-font-20: 20px;
+  --roots-font-22: 22px;
   --roots-font-24: 24px;
   --roots-font-28: 28px;
   --roots-font-32: 32px;
+  --roots-font-36: 36px;
   --roots-font-40: 40px;
   --roots-height-16: 16px;
   --roots-height-20: 20px;
@@ -50,6 +56,21 @@
   --roots-stroke-1: 1px;
   --roots-stroke-2: 2px;
   --roots-stroke-4: 4px;
+  --roots-corner-card-outer: var(--roots-radius-24);
+  --roots-corner-card-inset: var(--roots-space-16);
+  --roots-corner-card-inner: var(--roots-radius-8);
+  --roots-corner-list-outer: var(--roots-radius-20);
+  --roots-corner-list-inset: var(--roots-space-12);
+  --roots-corner-list-inner: var(--roots-radius-8);
+  --roots-corner-options-outer: var(--roots-radius-24);
+  --roots-corner-options-inset: var(--roots-space-12);
+  --roots-corner-options-inner: var(--roots-radius-12);
+  --roots-corner-inset-panel-outer: var(--roots-radius-28);
+  --roots-corner-inset-panel-inset: var(--roots-space-16);
+  --roots-corner-inset-panel-inner: var(--roots-radius-12);
+  --roots-corner-large-panel-outer: var(--roots-radius-36);
+  --roots-corner-large-panel-inset: var(--roots-space-24);
+  --roots-corner-large-panel-inner: var(--roots-radius-12);
   --roots-duration-feedback: 160ms;
   --roots-ease-feedback: ease-out;
   --roots-duration-layout: 280ms;
@@ -221,12 +242,18 @@
   --roots-pressed: #323841;
   --roots-soft: #e9eef5;
   --roots-on-action: #ffffff;
-  --roots-danger: #12151b;
-  --roots-danger-soft: #e2e8f1;
-  --roots-success: #262b34;
-  --roots-success-soft: #ebeff6;
-  --roots-warning: #363c46;
-  --roots-warning-soft: #eff3f8;
+  --roots-info: #1c48b9;
+  --roots-info-soft: #eff6ff;
+  --roots-info-line: #dbebff;
+  --roots-success: #0d6d44;
+  --roots-success-soft: #ecfcf1;
+  --roots-success-line: #d5f8e1;
+  --roots-warning: #863e0d;
+  --roots-warning-soft: #fffaeb;
+  --roots-warning-line: #fff1c8;
+  --roots-danger: #b42025;
+  --roots-danger-soft: #fff2f0;
+  --roots-danger-line: #ffe2de;
 }
 [data-roots-theme="dark"] {
   --roots-canvas: #0e1015;
@@ -240,12 +267,18 @@
   --roots-pressed: #c9d4e4;
   --roots-soft: #2d323c;
   --roots-on-action: #101319;
-  --roots-danger: #ffffff;
-  --roots-danger-soft: #3b414c;
-  --roots-success: #ebeff6;
-  --roots-success-soft: #303640;
-  --roots-warning: #dbe4f0;
-  --roots-warning-soft: #292e37;
+  --roots-info: #8bbeff;
+  --roots-info-soft: #1d304b;
+  --roots-info-line: #385980;
+  --roots-success: #7fe0aa;
+  --roots-success-soft: #18362c;
+  --roots-success-line: #32634d;
+  --roots-warning: #ffce52;
+  --roots-warning-soft: #392c1c;
+  --roots-warning-line: #72502a;
+  --roots-danger: #ffa299;
+  --roots-danger-soft: #402329;
+  --roots-danger-line: #834048;
 }
 .roots-flow[data-gap="0"] { gap: var(--roots-space-0); }
 .roots-flow[data-padding="0"] { padding: var(--roots-space-0); }
@@ -579,7 +612,7 @@ section{min-width:0;padding:20px;background:var(--roots-surface);border-radius:1
 #BarChart figure{padding-inline:0}dialog{width:min(360px,calc(100% - 32px));color:inherit;background:var(--roots-surface);border:none;border-radius:16px;padding:24px}dialog::backdrop{background:var(--roots-scrim)}dialog ol{max-height:40vh;overflow:auto;padding-inline-start:28px}dialog .small{width:100%}
 #GoogleSignInButton select{margin-bottom:16px}.blue{--product-data-accent:var(--primary1,#006aff)}
 </style><body><main class="blue">
-<header><strong>Roots · v0.10.3</strong><nav><a href="https://wondesignstudio.github.io/roots/#/guide">AI 가이드</a><a href="https://wondesignstudio.github.io/roots/roots-static.zip" download>HTML·CSS 받기 ↓</a></nav></header>
+<header><strong>Roots · v0.11.0</strong><nav><a href="https://wondesignstudio.github.io/roots/#/guide">AI 가이드</a><a href="https://wondesignstudio.github.io/roots/roots-static.zip" download>HTML·CSS 받기 ↓</a></nav></header>
 <h1>정적 웹 예제</h1><p>지도와 로그인은 예시 데이터로 동작합니다. 계정 연결이나 데이터 전송은 없습니다.</p>
 <button type="button" class="small" id="accent" aria-pressed="true">파란색 적용</button>
 <div class="layout">
