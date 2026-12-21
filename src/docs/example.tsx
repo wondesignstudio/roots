@@ -30,6 +30,24 @@ export function Example({
       return value;
     }
   });
+  if (item.name === "Notice") {
+    if (visible)
+      return (
+        <Kit.Button variant="soft" onClick={() => show(false)}>
+          안내 다시 보기
+        </Kit.Button>
+      );
+    const { dismissible, ...props } = values;
+    return (
+      <Kit.Notice
+        {...props}
+        onAction={() => notify("다음 로그인부터 팀만 볼 수 있어요.")}
+        onClose={dismissible ? () => show(true) : undefined}
+      >
+        {String(values.children)}
+      </Kit.Notice>
+    );
+  }
   if (item.name === "MapMarker")
     return <MarkerPreview values={values} update={update} />;
   if (item.name === "GoogleSignInButton")
@@ -61,9 +79,9 @@ export function Example({
         gap={values.gap as Kit.StackSpace}
         padding={values.padding as Kit.StackSpace}
       >
-        <Kit.Badge>기획</Kit.Badge>
-        <Kit.Badge tone="success">디자인</Kit.Badge>
-        <Kit.Badge tone="warning">개발</Kit.Badge>
+        <Kit.Badge tone="neutral">기획</Kit.Badge>
+        <Kit.Badge tone="neutral">디자인</Kit.Badge>
+        <Kit.Badge tone="neutral">개발</Kit.Badge>
       </Kit.Stack>
     );
   if (item.name === "SettingsPage")
@@ -281,7 +299,10 @@ export function Example({
       <Choice
         {...props}
         checked={!!defaultChecked}
-        onChange={(e) => update("defaultChecked", e.target.checked)}
+        onChange={(e) => {
+          if (values.indeterminate) update("indeterminate", false);
+          update("defaultChecked", e.target.checked);
+        }}
       />
     );
   }

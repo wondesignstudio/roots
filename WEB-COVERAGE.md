@@ -1,10 +1,18 @@
 # Roots 웹 컴포넌트 검토
 
-2026-12-22 · v0.10.3
+2026-12-22 · v0.11.0
 
 ## 지금 사용할 수 있는 범위
 
 [원티드 몽타주](https://montage.wanted.co.kr/docs/components) 공개 목록 54개 역할에 Roots 항목이 있다. Roots 자체 확장은 27개로 총 81개다. 각 컴포넌트의 세부 옵션이나 플랫폼별 동작은 서로 다를 수 있다.
+
+### 상세 문서 비교
+
+공개된 54개 디자인 문서의 2단계 제목을 기준으로 구성과 사용법은 각 54개, 변형은 50개, 크기는 34개, 상태는 28개, 사용자 지정은 24개에서 확인했다. 클릭 영역, 위계, 간격은 각각 5개 문서에서 독립 항목으로 다룬다. 다른 제목 아래 포함된 내용은 집계하지 않았다.
+
+- [Checkbox](https://montage.wanted.co.kr/docs/components/selection-and-input/checkbox/design)의 선택 범위와 [Button](https://montage.wanted.co.kr/docs/components/actions/button/design)의 위계처럼 요소별로 결정해야 할 항목을 Roots의 design 필드에 기록했다. 읽기 전용 요소는 표시 방법을 다룬다.
+- [의미별 색상](https://montage.wanted.co.kr/docs/foundations/base-material/colors/semantic)과 [Section message](https://montage.wanted.co.kr/docs/components/feedback/section-message/design)를 참고해 글자와 아이콘, 면, 선에 역할을 부여했다. Roots는 기본 동작을 네이비로 유지하고 상태가 있을 때만 의미색을 쓴다.
+- Notice에 선택형 제목, 하단 행동과 닫기를 추가했다. 실제 처리와 표시 여부는 제품이 제어한다. 날짜와 시간 입력은 운영체제의 선택기를 사용한다.
 
 [KRDS 컴포넌트](https://www.krds.go.kr/html/site/component/component_summary.html)의 모바일 분류를 제외한 47개 항목을 Roots의 공개 API, 예제와 문서 사이트 구현에 대조했다. 이 표는 역할 단위의 기능 검토다. KRDS 준수 인증이나 개별 지침 전체의 합격 여부를 뜻하지 않는다.
 

@@ -1,6 +1,7 @@
 import type { Item, Value } from "./data";
 export function snippet(i: Item, values: Record<string, Value>) {
   let { children, ...rest } = values;
+  if (i.name === "Notice") delete rest.dismissible;
   const props = Object.entries(rest)
     .map(([k, v]) => (v === true ? k : k + "={" + JSON.stringify(v) + "}"))
     .join(" ");
@@ -15,6 +16,15 @@ export function snippet(i: Item, values: Record<string, Value>) {
     head = "";
   function addProps(extra: string) {
     markup = markup.replace("<" + i.name, "<" + i.name + " " + extra);
+  }
+  if (i.name === "Notice") {
+    if (values.actionLabel)
+      addProps('onAction={()=>console.log("안내 행동 선택")}');
+    if (values.dismissible) {
+      head =
+        "  const [closed,setClosed]=useState(false)\n  if(closed)return null\n";
+      addProps("onClose={()=>setClosed(true)}");
+    }
   }
   if (i.name === "FileUpload") {
     list += ", multipartUpload";
@@ -153,7 +163,7 @@ export function snippet(i: Item, values: Record<string, Value>) {
     markup =
       "<Stack " +
       props +
-      '>\n    <Badge>기획</Badge>\n    <Badge tone="success">디자인</Badge>\n    <Badge tone="warning">개발</Badge>\n  </Stack>';
+      '>\n    <Badge tone="neutral">기획</Badge>\n    <Badge tone="neutral">디자인</Badge>\n    <Badge tone="neutral">개발</Badge>\n  </Stack>';
   }
   if (i.name === "SettingsPage")
     markup =

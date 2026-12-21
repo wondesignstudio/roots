@@ -119,25 +119,53 @@ export function Switch({ label, ...p }: ChoiceProps) {
     </label>
   );
 }
+type ChoiceOptions = {
+  scale?: "small" | "medium";
+  bold?: boolean;
+  stretch?: boolean;
+};
 function Choice({
   label,
   kind,
+  scale = "medium",
+  bold = false,
+  stretch = false,
+  indeterminate = false,
   ...p
-}: ChoiceProps & { kind: "checkbox" | "radio" }) {
+}: ChoiceProps &
+  ChoiceOptions & { kind: "checkbox" | "radio"; indeterminate?: boolean }) {
   return (
-    <label className="roots-choice">
-      <input {...p} type={kind} />
+    <label
+      className="roots-choice"
+      data-scale={scale}
+      data-bold={bold}
+      data-stretch={stretch}
+    >
+      <input
+        {...p}
+        type={kind}
+        ref={(el) => {
+          if (el && kind === "checkbox") el.indeterminate = indeterminate;
+        }}
+      />
       <span>
-        {kind === "checkbox" && <Check size={16} aria-hidden strokeWidth={3} />}
+        {kind === "checkbox" &&
+          (indeterminate ? (
+            <Minus size={16} aria-hidden strokeWidth={3} />
+          ) : (
+            <Check size={16} aria-hidden strokeWidth={3} />
+          ))}
       </span>
       <span>{label}</span>
     </label>
   );
 }
-export function Checkbox(p: ChoiceProps) {
+export function Checkbox(
+  p: ChoiceProps & ChoiceOptions & { indeterminate?: boolean },
+) {
   return <Choice {...p} kind="checkbox" />;
 }
-export function Radio(p: ChoiceProps & { name: string }) {
+export function Radio(p: ChoiceProps & ChoiceOptions & { name: string }) {
   return <Choice {...p} kind="radio" />;
 }
 export type TextProps = Props<"input"> & {

@@ -62,14 +62,22 @@
   ) {
   --action: var(--roots-danger);
   --weak: var(--roots-danger-soft);
+  --status-line: var(--roots-danger-line);
+}
+[data-tone="info"]:is(.roots-notice, .roots-badge) {
+  --action: var(--roots-info);
+  --weak: var(--roots-info-soft);
+  --status-line: var(--roots-info-line);
 }
 [data-tone="success"]:is(.roots-avatar, .roots-notice, .roots-badge) {
   --action: var(--roots-success);
   --weak: var(--roots-success-soft);
+  --status-line: var(--roots-success-line);
 }
 [data-tone="warning"]:is(.roots-avatar, .roots-notice, .roots-badge) {
   --action: var(--roots-warning);
   --weak: var(--roots-warning-soft);
+  --status-line: var(--roots-warning-line);
 }
 .roots-btn:is([data-tone="neutral"], [data-tone="danger"]) {
   color: var(--roots-surface);
@@ -194,13 +202,34 @@
 .roots-choice svg {
   visibility: hidden;
 }
-.roots-choice input:checked + span svg {
+.roots-choice input:is(:checked, :indeterminate) + span svg {
   visibility: visible;
 }
 .roots-switch input:checked + span,
-.roots-choice input:checked + span {
+.roots-choice input:is(:checked, :indeterminate) + span {
   background: var(--roots-action);
   box-shadow: none;
+}
+.roots-choice[data-scale="small"] {
+  font-size: var(--roots-font-14);
+}
+.roots-choice[data-scale="small"] input[type="checkbox"] + span {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--roots-radius-4);
+}
+.roots-choice[data-bold="true"] {
+  font-weight: var(--roots-weight-700);
+}
+.roots-choice[data-stretch="true"] {
+  width: 100%;
+}
+.roots-choice:has(:enabled:hover) span:first-of-type,
+.roots-choice:has(:enabled:active) span:first-of-type {
+  outline: var(--roots-stroke-4) solid var(--roots-soft);
+}
+.roots-choice:has(:enabled:active) span:first-of-type {
+  outline-color: var(--roots-line);
 }
 .roots-choice input[type="radio"] + span {
   border-radius: var(--roots-radius-999);
@@ -436,7 +465,7 @@
     border: var(--roots-stroke-1) solid ButtonText;
   }
   .roots-switch span:before,
-  .roots-choice input:checked + span {
+  .roots-choice input:is(:checked, :indeterminate) + span {
     background: Highlight;
     forced-color-adjust: none;
   }
@@ -455,11 +484,36 @@
   width: 100%;
 }
 
-.roots-notice[data-tone="danger"] {
-  box-shadow: inset 0 0 0 var(--roots-stroke-1) var(--roots-ink);
+.roots-notice {
+  box-shadow: inset 0 0 0 var(--roots-stroke-1)
+    var(--status-line, var(--roots-line));
 }
-.roots-badge[data-tone="danger"] {
-  box-shadow: inset 0 0 0 var(--roots-stroke-1) currentColor;
+.roots-notice-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--roots-space-12);
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.roots-notice-body strong {
+  display: block;
+  font-size: var(--roots-font-16);
+  line-height: var(--roots-height-24);
+  margin-bottom: var(--roots-space-4);
+}
+.roots-notice-body .roots-btn {
+  justify-self: start;
+  max-width: 100%;
+}
+.roots-notice > .roots-btn[data-icon-only="true"] {
+  color: var(--action);
+}
+.roots-notice svg {
+  flex: none;
+}
+.roots-btn[data-variant="fill"][data-tone="danger"]:hover:enabled {
+  background: color-mix(in srgb, var(--roots-danger) 88%, var(--roots-ink));
 }
 .roots-text[aria-invalid="true"] {
   border-inline-start: var(--roots-stroke-4) solid var(--roots-danger);

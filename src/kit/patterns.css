@@ -289,6 +289,8 @@ button:is(.roots-chip, .roots-frame, .roots-cell, .roots-card),
   right: var(--roots-space-8);
 }
 .roots-card {
+  border-radius: var(--roots-corner-card-outer);
+  padding: var(--roots-corner-card-inset);
   align-items: stretch;
   flex-direction: column;
   text-decoration: none;
@@ -303,7 +305,16 @@ a.roots-card {
   flex-direction: row;
   align-items: center;
   max-width: 100%;
-  padding: var(--roots-space-12);
+  padding: var(--roots-corner-list-inset);
+  border-radius: var(--roots-corner-list-outer);
+}
+.roots-card > .roots-thumb,
+.roots-card > .roots-thumb::after {
+  border-radius: var(--roots-corner-card-inner);
+}
+.roots-card[data-row="true"] > .roots-thumb,
+.roots-card[data-row="true"] > .roots-thumb::after {
+  border-radius: var(--roots-corner-list-inner);
 }
 .roots-card[data-row="true"] > .roots-thumb {
   width: min(32%, 96px);

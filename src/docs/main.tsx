@@ -1,3 +1,4 @@
+import { Anatomy, Cover, Usage } from "./GuideFigures";
 import { MetricStates } from "./MetricStates";
 import { InlineExample } from "../kit/preview";
 import {
@@ -40,6 +41,7 @@ import "../kit/extras.css";
 import "../kit/metrics.css";
 import { SideNavigation } from "../kit";
 import "./site.css";
+import { GuideRail, DesignGuide } from "./ComponentGuide";
 import { Foundations, FoundationLinks, chapters } from "./Foundations";
 import {
   items,
@@ -70,7 +72,6 @@ import {
   SearchField,
   Slider,
   SegmentedControl,
-  Breadcrumb,
   Link,
   SkipLink,
   Toast,
@@ -437,6 +438,10 @@ function Gallery({
   );
 }
 const words: Record<string, string> = {
+  scale: "크기",
+  stretch: "행 전체 선택",
+  bold: "굵게",
+  indeterminate: "일부 선택",
   markerCount: "묶음 수",
   atMaxZoom: "최대 확대",
   chartMode: "막대 방향",
@@ -463,6 +468,7 @@ const words: Record<string, string> = {
   duration: "시간",
   level: "제목 단계",
   actionLabel: "행동 이름",
+  dismissible: "닫기 허용",
   badge: "배지 문구",
   ratio: "화면 비율",
   caption: "표 제목",
@@ -506,7 +512,7 @@ const words: Record<string, string> = {
   dot: "상태 점",
   title: "제목",
 };
-function Detail({ i }: { i: Item }) {
+function Detail({ i, section }: { i: Item; section: string }) {
   const [values, set] = useState<Values>(i.props),
     [tab, select] = useState(0),
     [fail, test] = useState(false),
@@ -528,296 +534,384 @@ function Detail({ i }: { i: Item }) {
   const code = snippet(i, values);
   const updateValue = (key: string, value: Values[string]) =>
     set((prev) => ({ ...prev, [key]: value }));
+  useEffect(() => {
+    if (section) select(0);
+  }, [section]);
   const tabs = ["디자인", "React", "AI 인계"];
   return (
     <>
-      <div className="doc-path">
-        <Breadcrumb
-          label="문서 위치"
-          items={["컴포넌트", categoryNames[i.category], i.ko]}
-          hrefs={["#/components"]}
-        />
-        <span>{i.layer}</span>
-      </div>
-      <h1>{i.name}</h1>
-      <p className="lead">{i.description}</p>
-      <div className="sections">
-        <Tabs
-          align="start"
-          label="컴포넌트 문서"
-          items={tabs}
-          activeIndex={tab}
-          onSelect={select}
-          panels={[
-            <div className="reading">
-              <h2 id="example-usage" tabIndex={-1}>
-                사용 기준
-              </h2>
-              <p>{i.usage}</p>
-              {["MapMarker", "BarChart", "GoogleSignInButton"].includes(
-                i.name,
-              ) && (
-                <div className="links">
-                  <a
-                    href={"./recipes.html#" + i.name}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    정적 HTML 예제 ↗
-                  </a>
-                  <a href="./roots-static.zip" download>
-                    HTML·CSS 내려받기
-                  </a>
-                </div>
-              )}
-              {inline && (
-                <p>
-                  문서에서는 옵션을 편집하면서 모양을 확인할 수 있도록 펼친
-                  상태로 표시합니다. React 탭에서 제품용 동작 코드를 확인하세요.
-                </p>
-              )}
-              {["Alert", "BottomSheet", "Popup"].includes(i.name) && (
-                <div className="links">
-                  <a href="#/foundation/spacing">
-                    {narrow ? "좌우 여백 16px" : "좌우 여백 24px"}
-                  </a>
-                  <a href="#/foundation/radius">모서리 20px</a>
-                  <a href="#/foundation/color">배경 surface</a>
-                  <a href="#/foundation/typography">제목 20 / 28px</a>
-                </div>
-              )}
-              <p>{i.avoid}</p>
-              <MetricStates name={i.name} />
-              {i.reference && (
-                <p className="ref-name">Montage · {i.reference}</p>
-              )}
-              <h2>모션</h2>
-              <p>
-                상태는 {tokens.motion.feedback.duration.$value.value}ms, 크기와
-                위치는 {tokens.motion.layout.duration.$value.value}ms에 걸쳐
-                변합니다. <a href="#/foundation/motion">모션 예제 보기</a>
-              </p>
-              <h2 id="example-access" tabIndex={-1}>
-                접근성
-              </h2>
-              <p>{i.a11y}</p>
-              <h2 id="example-related" tabIndex={-1}>
-                조합 관계
-              </h2>
-              <p>
-                {i.dependsOn.length
-                  ? "이 예제에 사용한 컴포넌트"
-                  : "다른 Roots 컴포넌트 없이 사용합니다."}
-              </p>
-              <div className="links">
-                {i.dependsOn.map((name) => (
-                  <a key={name} href={"#/" + name}>
-                    {name} ↗
-                  </a>
-                ))}
-              </div>
-              {items.some((x) => x.dependsOn.includes(i.name)) && (
-                <>
-                  <p>이 요소를 사용하는 예제</p>
-                  <div className="links">
-                    {items
-                      .filter((x) => x.dependsOn.includes(i.name))
-                      .map((x) => (
-                        <a key={x.name} href={x.url}>
-                          {x.name} ↗
-                        </a>
-                      ))}
-                  </div>
-                </>
-              )}
-            </div>,
-            <div className="reading">
-              <h2>선택한 설정으로 사용하기</h2>
-              <p>
-                위에서 조정한 초기 속성을 반영합니다. 실제 저장이나 검색은 제품
-                데이터와 연결하세요.
-              </p>
-              <Block value={code} />
-              <h2>예제 속성</h2>
-              {Object.entries(values).map(([k, v]) => (
-                <div className="prop" key={k}>
-                  <code>{k}</code>
-                  <span>{words[k] || k}</span>
-                  <code>{JSON.stringify(v)}</code>
-                </div>
-              ))}
-              <p>전체 타입은 {i.source}에서 확인하세요.</p>
-            </div>,
-            <div className="reading">
-              <h2>AI에 전달하기</h2>
-              <Block
-                value={agentText({ ...i, props: values }) + "\n\n" + code}
-              />
-              <a href="./registry.json">전체 레지스트리 열기 ↗</a>
-            </div>,
-          ].map((panel, index) => (tab === index ? panel : null))}
-        >
-          <section className="play">
-            <div className="tools">
-              <span>{inline ? "미리보기" : "Playground"}</span>
-              <Button
-                variant="ghost"
-                size="small"
-                aria-pressed={narrow}
-                onClick={() => width(!narrow)}
-              >
-                {narrow ? <Maximize2 size={16} /> : <Minimize2 size={16} />}
-                {narrow ? "기본 너비" : "좁은 화면"}
-              </Button>
-              <Button
-                variant="ghost"
-                iconOnly
-                aria-label="예제 초기화"
-                onClick={() => {
-                  set(i.props);
-                  reset(cycle + 1);
-                  test(false);
-                  width(false);
-                }}
-              >
-                <RotateCcw size={16} />
-              </Button>
-            </div>
-            <div className="canvas" data-example={inline ? i.name : undefined}>
-              <div
-                data-narrow={narrow}
-                className="instance"
-                data-wide={["WebHeader", "DataGrid", "BarChart"].includes(
+      <div className="guide-layout" data-component={i.name}>
+        <div className="guide-intro">
+          <h1>{i.name}</h1>
+          <p className="lead">
+            {i.description}{" "}
+            {i.name === "Checkbox"
+              ? "여러 항목을 동시에 고르거나 선택을 해제할 수 있습니다. 상위 항목에는 하위 항목의 선택 여부에 따라 전체, 일부, 미선택을 표시합니다."
+              : i.name === "Button"
+                ? i.design.hierarchy
+                : i.usage}
+          </p>
+          <Cover item={i} />
+        </div>
+        {tab === 0 && <GuideRail item={i} section={section} />}
+        <div className="sections">
+          <Tabs
+            align="start"
+            label="컴포넌트 문서"
+            items={tabs}
+            activeIndex={tab}
+            onSelect={select}
+            panels={[
+              <div className="reading">
+                <DesignGuide item={i} words={words} />
+                <h2 id="example-usage" tabIndex={-1}>
+                  How to use
+                </h2>
+                <Usage item={i} />
+                {["MapMarker", "BarChart", "GoogleSignInButton"].includes(
                   i.name,
+                ) && (
+                  <div className="links">
+                    <a
+                      href={"./recipes.html#" + i.name}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      정적 HTML 예제 ↗
+                    </a>
+                    <a href="./roots-static.zip" download>
+                      HTML·CSS 내려받기
+                    </a>
+                  </div>
                 )}
-                key={cycle}
-                onClick={(e) => {
-                  if (
-                    i.name === "Button" &&
-                    (e.target as HTMLElement).closest("button")
-                  )
-                    notify("버튼을 눌렀어요.");
-                }}
-              >
-                <InlineExample.Provider value={inline}>
-                  <Example
-                    showDesign={() => select(0)}
-                    notify={notify}
-                    item={i}
-                    values={values}
-                    fail={fail}
-                    update={updateValue}
-                  />
-                </InlineExample.Provider>
+                {inline && (
+                  <p>
+                    문서에서는 옵션을 편집하면서 모양을 확인할 수 있도록 펼친
+                    상태로 표시합니다. React 탭에서 제품용 동작 코드를
+                    확인하세요.
+                  </p>
+                )}
+                {["Alert", "BottomSheet", "Popup"].includes(i.name) && (
+                  <div className="links">
+                    <a href="#/foundation/spacing">
+                      {narrow ? "좌우 여백 16px" : "좌우 여백 24px"}
+                    </a>
+                    <a href="#/foundation/radius">모서리 20px</a>
+                    <a href="#/foundation/color">배경 surface</a>
+                    <a href="#/foundation/typography">제목 20 / 28px</a>
+                  </div>
+                )}
+
+                <MetricStates name={i.name} />
+                {i.reference && (
+                  <p className="ref-name">Montage · {i.reference}</p>
+                )}
+                <h2 id="customize" tabIndex={-1}>
+                  Customize
+                </h2>
+                <p>{i.design.customize}</p>
+                <dl className="custom-map">
+                  {Object.entries(i.controls).map(([key, control]) => (
+                    <div key={key}>
+                      <dt>{words[key] || key}</dt>
+                      <dd>
+                        <code>{key}</code>
+                        {Array.isArray(control) &&
+                          control.map((v) => (
+                            <code key={v}>{v === "" ? "없음" : v}</code>
+                          ))}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <h3>모션</h3>
+                <p>
+                  상태는 {tokens.motion.feedback.duration.$value.value}ms,
+                  크기와 위치는 {tokens.motion.layout.duration.$value.value}ms에
+                  걸쳐 변합니다.{" "}
+                  <a href="#/foundation/motion">모션 예제 보기</a>
+                </p>
+                <h3 id="example-access" tabIndex={-1}>
+                  접근성
+                </h3>
+                <p>{i.a11y}</p>
+                <h3 id="example-related" tabIndex={-1}>
+                  조합 관계
+                </h3>
+                <p>
+                  {i.dependsOn.length
+                    ? "이 예제에 사용한 컴포넌트"
+                    : "다른 Roots 컴포넌트 없이 사용합니다."}
+                </p>
+                <div className="links">
+                  {i.dependsOn.map((name) => (
+                    <a key={name} href={"#/" + name}>
+                      {name} ↗
+                    </a>
+                  ))}
+                </div>
+                {items.some((x) => x.dependsOn.includes(i.name)) && (
+                  <>
+                    <p>이 요소를 사용하는 예제</p>
+                    <div className="links">
+                      {items
+                        .filter((x) => x.dependsOn.includes(i.name))
+                        .map((x) => (
+                          <a key={x.name} href={x.url}>
+                            {x.name} ↗
+                          </a>
+                        ))}
+                    </div>
+                  </>
+                )}
+              </div>,
+              <div className="reading">
+                <h2>선택한 설정으로 사용하기</h2>
+                <p>
+                  위에서 조정한 초기 속성을 반영합니다. 실제 저장이나 검색은
+                  제품 데이터와 연결하세요.
+                </p>
+                <Block value={code} />
+                <h2>예제 속성</h2>
+                {Object.entries(values).map(([k, v]) => (
+                  <div className="prop" key={k}>
+                    <code>{k}</code>
+                    <span>{words[k] || k}</span>
+                    <code>{JSON.stringify(v)}</code>
+                  </div>
+                ))}
+                <p>전체 타입은 {i.source}에서 확인하세요.</p>
+              </div>,
+              <div className="reading">
+                <h2>AI에 전달하기</h2>
+                <Block
+                  value={agentText({ ...i, props: values }) + "\n\n" + code}
+                />
+                <a href="./registry.json">전체 레지스트리 열기 ↗</a>
+              </div>,
+            ].map((panel, index) => (tab === index ? panel : null))}
+          >
+            {tab === 0 && (
+              <div className="guide-start">
+                <Anatomy item={i} />
+                <h2 id="variants" tabIndex={-1}>
+                  Variants
+                </h2>
               </div>
-            </div>
-            <div className="controls">
-              {controls.map(([k, t]) => {
-                const update = (v: Values[string]) => updateValue(k, v);
-                // Derive the editor once from the example so typing never replaces the focused field.
-                const initial = i.props[k];
-                const length =
-                  typeof initial === "string" && !Array.isArray(t)
-                    ? initial.length
-                    : 0;
-                const multiline = (inline && k === "children") || length >= 14;
-                return (
-                  <div
-                    className="control"
-                    key={k}
-                    data-long={length >= 10 || multiline || undefined}
-                  >
-                    <label htmlFor={"ctl-" + k}>{words[k] || k}</label>
-                    {multiline ? (
-                      <TextArea
-                        rows={2}
-                        label={words[k] || k}
-                        id={"ctl-" + k}
-                        value={String(values[k])}
-                        onChange={(e) => update(e.target.value)}
-                      />
-                    ) : t === true ? (
-                      <Switch
-                        id={"ctl-" + k}
-                        label={words[k]}
-                        checked={!!values[k]}
-                        onChange={(e) => update(e.target.checked)}
-                      />
-                    ) : Array.isArray(t) ? (
-                      <Select
-                        compact
-                        label={words[k]}
-                        id={"ctl-" + k}
-                        value={String(values[k])}
-                        options={t.map((x) => ({
-                          label:
-                            k === "ratio"
-                              ? ((
-                                  {
-                                    wide: "16:9",
-                                    landscape: "4:3",
-                                    square: "1:1",
-                                  } as Record<string, string>
-                                )[String(x)] ?? String(x))
-                              : Array.isArray(values.items) &&
-                                  typeof x === "number" &&
-                                  ["index", "initial", "step"].includes(k)
-                                ? String(
-                                    values.items[k === "step" ? x - 1 : x] ?? x,
-                                  )
-                                : x === ""
-                                  ? "없음"
-                                  : String(x),
-                          value: String(x),
-                        }))}
-                        onChange={(e) => update(t[e.target.selectedIndex])}
-                      />
-                    ) : t === "range" ? (
-                      <div className="range-control">
-                        <Slider
+            )}
+            <section
+              className="play"
+              data-name={i.name}
+              data-split={
+                ![
+                  "BarChart",
+                  "DataGrid",
+                  "WebHeader",
+                  "Calendar",
+                  "SettingsPage",
+                  "MapMarker",
+                  "Snackbar",
+                  "Alert",
+                  "Popup",
+                  "BottomSheet",
+                  "ActionArea",
+                  "Table",
+                  "NotificationSettings",
+                  "DateRangePicker",
+                  "FileUpload",
+                ].includes(i.name) && !!controls.length
+              }
+            >
+              <div className="tools">
+                <span>{inline ? "미리보기" : "Playground"}</span>
+                <Button
+                  variant="ghost"
+                  size="small"
+                  aria-pressed={narrow}
+                  onClick={() => width(!narrow)}
+                >
+                  {narrow ? <Maximize2 size={16} /> : <Minimize2 size={16} />}
+                  {narrow ? "기본 너비" : "좁은 화면"}
+                </Button>
+                <Button
+                  variant="ghost"
+                  iconOnly
+                  aria-label="예제 초기화"
+                  onClick={() => {
+                    set(i.props);
+                    reset(cycle + 1);
+                    test(false);
+                    width(false);
+                  }}
+                >
+                  <RotateCcw size={16} />
+                </Button>
+              </div>
+              <div
+                className="canvas"
+                data-example={inline ? i.name : undefined}
+              >
+                <div
+                  data-narrow={narrow}
+                  className="instance"
+                  data-wide={["WebHeader", "DataGrid", "BarChart"].includes(
+                    i.name,
+                  )}
+                  key={cycle}
+                  onClick={(e) => {
+                    if (
+                      i.name === "Button" &&
+                      (e.target as HTMLElement).closest("button")
+                    )
+                      notify("버튼을 눌렀어요.");
+                  }}
+                >
+                  <InlineExample.Provider value={inline}>
+                    <Example
+                      showDesign={() => select(0)}
+                      notify={notify}
+                      item={i}
+                      values={values}
+                      fail={fail}
+                      update={updateValue}
+                    />
+                  </InlineExample.Provider>
+                </div>
+              </div>
+              <div className="controls">
+                {controls.map(([k, t]) => {
+                  const update = (v: Values[string]) => updateValue(k, v);
+                  // Derive the editor once from the example so typing never replaces the focused field.
+                  const initial = i.props[k];
+                  const length =
+                    typeof initial === "string" && !Array.isArray(t)
+                      ? initial.length
+                      : 0;
+                  const multiline =
+                    (inline && k === "children") || length >= 14;
+                  return (
+                    <div
+                      className="control"
+                      key={k}
+                      data-long={length >= 10 || multiline || undefined}
+                    >
+                      <label htmlFor={"ctl-" + k}>{words[k] || k}</label>
+                      {(i.name === "Checkbox" || i.name === "Radio") &&
+                      (Array.isArray(t) || t === true) &&
+                      k !== "defaultChecked" &&
+                      k !== "disabled" ? (
+                        <div
+                          className="guide-options"
+                          role="radiogroup"
+                          aria-label={words[k] || k}
+                        >
+                          {(Array.isArray(t) ? t : [false, true]).map(
+                            (v, n) => (
+                              <label key={String(v)}>
+                                <input
+                                  type="radio"
+                                  name={"ctl-" + k}
+                                  id={n === 0 ? "ctl-" + k : undefined}
+                                  checked={values[k] === v}
+                                  onChange={() => update(v)}
+                                />
+                                {String(v)}
+                              </label>
+                            ),
+                          )}
+                        </div>
+                      ) : multiline ? (
+                        <TextArea
+                          rows={2}
+                          label={words[k] || k}
+                          id={"ctl-" + k}
+                          value={String(values[k])}
+                          onChange={(e) => update(e.target.value)}
+                        />
+                      ) : t === true ? (
+                        <Switch
+                          id={"ctl-" + k}
+                          label={words[k]}
+                          checked={!!values[k]}
+                          onChange={(e) => update(e.target.checked)}
+                        />
+                      ) : Array.isArray(t) ? (
+                        <Select
+                          compact
                           label={words[k]}
                           id={"ctl-" + k}
-                          value={Number(values[k])}
-                          onChange={(e) => update(Number(e.target.value))}
+                          value={String(values[k])}
+                          options={t.map((x) => ({
+                            label:
+                              k === "ratio"
+                                ? ((
+                                    {
+                                      wide: "16:9",
+                                      landscape: "4:3",
+                                      square: "1:1",
+                                    } as Record<string, string>
+                                  )[String(x)] ?? String(x))
+                                : Array.isArray(values.items) &&
+                                    typeof x === "number" &&
+                                    ["index", "initial", "step"].includes(k)
+                                  ? String(
+                                      values.items[k === "step" ? x - 1 : x] ??
+                                        x,
+                                    )
+                                  : x === ""
+                                    ? "없음"
+                                    : String(x),
+                            value: String(x),
+                          }))}
+                          onChange={(e) => update(t[e.target.selectedIndex])}
                         />
-                        <output htmlFor={"ctl-" + k}>
-                          {String(values[k])}
-                        </output>
-                      </div>
-                    ) : (
-                      <TextField
-                        compact
-                        label={words[k]}
-                        id={"ctl-" + k}
-                        value={String(values[k])}
-                        onChange={(e) => update(e.target.value)}
-                      />
-                    )}
-                  </div>
-                );
-              })}
-              {["SettingsPage", "FileUpload"].includes(i.name) && (
-                <div className="control">
-                  <label htmlFor="mock-fail">
-                    {i.name === "FileUpload"
-                      ? "전송 실패 재현"
-                      : "저장 실패 재현"}
-                  </label>
-                  <Switch
-                    label={
-                      i.name === "FileUpload"
+                      ) : t === "range" ? (
+                        <div className="range-control">
+                          <Slider
+                            label={words[k]}
+                            id={"ctl-" + k}
+                            value={Number(values[k])}
+                            onChange={(e) => update(Number(e.target.value))}
+                          />
+                          <output htmlFor={"ctl-" + k}>
+                            {String(values[k])}
+                          </output>
+                        </div>
+                      ) : (
+                        <TextField
+                          compact
+                          label={words[k]}
+                          id={"ctl-" + k}
+                          value={String(values[k])}
+                          onChange={(e) => update(e.target.value)}
+                        />
+                      )}
+                    </div>
+                  );
+                })}
+                {["SettingsPage", "FileUpload"].includes(i.name) && (
+                  <div className="control">
+                    <label htmlFor="mock-fail">
+                      {i.name === "FileUpload"
                         ? "전송 실패 재현"
-                        : "저장 실패 재현"
-                    }
-                    id="mock-fail"
-                    checked={fail}
-                    onChange={(e) => test(e.target.checked)}
-                  />
-                </div>
-              )}
-            </div>
-          </section>
-        </Tabs>
+                        : "저장 실패 재현"}
+                    </label>
+                    <Switch
+                      label={
+                        i.name === "FileUpload"
+                          ? "전송 실패 재현"
+                          : "저장 실패 재현"
+                      }
+                      id="mock-fail"
+                      checked={fail}
+                      onChange={(e) => test(e.target.checked)}
+                    />
+                  </div>
+                )}
+              </div>
+            </section>
+          </Tabs>
+        </div>
       </div>
     </>
   );
@@ -1125,7 +1219,8 @@ function App() {
       show("");
       notify("");
       go(slug());
-      window.scrollTo(0, 0);
+      if (!items.some((i) => slug().startsWith(i.name + "/")))
+        window.scrollTo(0, 0);
       main.current?.focus({ preventScroll: true });
     }
     function key(e: KeyboardEvent) {
@@ -1220,7 +1315,11 @@ function App() {
       <main id="roots-main" ref={main} tabIndex={-1}>
         <div className="content">
           {current ? (
-            <Detail i={current} key={route} />
+            <Detail
+              i={current}
+              section={path.split("/")[1] || ""}
+              key={route}
+            />
           ) : route === "foundation" ? (
             <Foundations motion={<MotionDemo />} />
           ) : route === "start" || route === "guide" ? (

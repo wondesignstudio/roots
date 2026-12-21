@@ -1,3 +1,35 @@
+// Absolute sRGB primitives. Keep UI roles independent from media or brand colors.
+export const ramps = {
+  red: "FFF2F0 FFE2DE FFC6C0 FFA299 FA746B EF4944 D72D2D B42025 921D24 761B23",
+  orange:
+    "FFF4EB FFE6D0 FFCEA8 FFAD72 FF883E F96718 DA4A08 B3370A 8F2D11 712710",
+  amber:
+    "FFFAEB FFF1C8 FFE287 FFCE52 FFB925 F09A09 CC7103 A55107 863E0D 6D330D",
+  lime: "F6FCEB E8F9C9 D2EF96 B3E357 92CD2E 71AF14 528A0B 406B0E 365511 2A4512",
+  green:
+    "ECFCF1 D5F8E1 B0EFC8 7FE0AA 45CA86 20B16C 118D54 0D6D44 105739 104731",
+  teal: "ECFCF9 CBF7EF 99EEE2 58DFCC 28C7B4 0EAC9D 07877D 086C66 0C5653 0B4343",
+  cyan: "EBFBFF CEF4FB A0E7F5 64D5EB 26BBD9 0C9FBE 057F9C 0A657F 0D5068 0F4056",
+  blue: "EFF6FF DBEBFF BCD9FF 8BBEFF 569AFF 307BFA 1E5DE5 1C48B9 1C3B90 172F68",
+  indigo:
+    "F0F3FF E1E6FF C9D2FF A6B4FF 818EFC 6067EF 4847D8 3A36B5 322F91 2B2B70",
+  violet:
+    "F6F3FF ECE6FF DDD0FF C4AEFF A885FF 8C5AF5 763BE2 612ABA 502598 41217B",
+  purple:
+    "FCF2FF F6E3FF EFC8FF E0A2FF CD73FA B54BED 9B2DD2 7F22AE 691E8C 531B70",
+  pink: "FFF1F7 FFDEEE FFC3E0 FF99C8 FB66AC ED408F D52172 AF175C 90184F 751740",
+};
+export const palette = Object.fromEntries(
+  Object.entries(ramps).map(([name, row]) => [
+    name,
+    Object.fromEntries(
+      row
+        .split(" ")
+        .map((hex, i) => [i === 0 ? 50 : i * 100, "#" + hex.toLowerCase()]),
+    ),
+  ]),
+);
+
 const navy = "#0e1015";
 export const themes = {
   light: {
@@ -12,12 +44,18 @@ export const themes = {
     pressed: "#323841",
     soft: "#e9eef5",
     onAction: "#ffffff",
-    danger: "#12151b",
-    dangerSoft: "#e2e8f1",
-    success: "#262b34",
-    successSoft: "#ebeff6",
-    warning: "#363c46",
-    warningSoft: "#eff3f8",
+    info: palette.blue[700],
+    infoSoft: palette.blue[50],
+    infoLine: palette.blue[100],
+    success: palette.green[700],
+    successSoft: palette.green[50],
+    successLine: palette.green[100],
+    warning: palette.amber[800],
+    warningSoft: palette.amber[50],
+    warningLine: palette.amber[100],
+    danger: palette.red[700],
+    dangerSoft: palette.red[50],
+    dangerLine: palette.red[100],
   },
   dark: {
     canvas: navy,
@@ -31,22 +69,47 @@ export const themes = {
     pressed: "#c9d4e4",
     soft: "#2d323c",
     onAction: "#101319",
-    danger: "#ffffff",
-    dangerSoft: "#3b414c",
-    success: "#ebeff6",
-    successSoft: "#303640",
-    warning: "#dbe4f0",
-    warningSoft: "#292e37",
+    info: palette.blue[300],
+    infoSoft: "#1d304b",
+    infoLine: "#385980",
+    success: palette.green[300],
+    successSoft: "#18362c",
+    successLine: "#32634d",
+    warning: palette.amber[300],
+    warningSoft: "#392c1c",
+    warningLine: "#72502a",
+    danger: palette.red[300],
+    dangerSoft: "#402329",
+    dangerLine: "#834048",
   },
 };
 export const scales = {
   space: [0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 48, 56, 64, 72, 80, 96],
-  radius: [0, 4, 8, 12, 16, 20, 24, 999],
-  font: [12, 13, 14, 15, 16, 18, 20, 24, 28, 32, 40],
+  radius: [0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 999],
+  font: [12, 13, 14, 15, 16, 18, 20, 22, 24, 28, 32, 36, 40],
   height: [16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 64],
   stroke: [1, 2, 4],
 };
 
+// Equal insets share an arc center. The inset includes any physical border.
+export function concentric(outer, inset) {
+  const inner = Math.max(0, outer - inset);
+  if (
+    outer === 999 ||
+    !scales.radius.includes(outer) ||
+    !scales.space.includes(inset) ||
+    !scales.radius.includes(inner)
+  )
+    throw Error("Unsupported concentric pair");
+  return { outer, inset, inner };
+}
+export const corners = {
+  card: concentric(24, 16),
+  list: concentric(20, 12),
+  options: concentric(24, 12),
+  insetPanel: concentric(28, 16),
+  largePanel: concentric(36, 24),
+};
 export const motion = {
   feedback: { duration: 160, easing: "ease-out" },
   layout: { duration: 280, easing: "cubic-bezier(0, 0, 0, 1)" },
@@ -79,9 +142,13 @@ export const usage = {
     4: "버전과 키보드 단축키",
     8: "작은 버튼과 목차 항목",
     12: "기본 버튼과 입력창",
-    16: "카드와 미리보기 영역",
+    16: "목록 행, 패널 속 설정 영역",
     20: "경고창과 시트 상단",
-    24: "넓은 독립 패널",
+    24: "카드와 예시 프레임",
+    28: "안쪽 12px와 여백 16px를 가진 패널",
+    32: "안쪽 16px와 여백 16px를 가진 패널",
+    36: "안쪽 12px와 여백 24px를 가진 큰 면",
+    40: "안쪽 16px와 여백 24px를 가진 큰 면",
     999: "칩, 배지, 원형 아바타",
   },
   stroke: {
@@ -101,6 +168,12 @@ export const usage = {
     pressed: "주요 버튼에 포인터가 올라간 상태",
     soft: "보조 버튼의 배경",
     onAction: "주요 버튼의 글자와 아이콘",
+    info: "정보 문구와 안내 아이콘",
+    infoSoft: "정보 안내의 배경",
+    infoLine: "정보 안내의 구분선",
+    successLine: "완료 안내의 구분선",
+    warningLine: "주의 안내의 구분선",
+    dangerLine: "오류 안내의 구분선",
     danger: "오류 문구와 위험한 행동",
     dangerSoft: "오류 안내의 배경",
     success: "완료 문구와 체크 아이콘",
@@ -143,38 +216,6 @@ export const layout = {
   sheet: 640,
 };
 export const controlSizes = { small: 32, medium: 40, large: 48, xlarge: 56 };
-
-// Absolute sRGB primitives. Keep UI roles independent from media or brand colors.
-export const ramps = {
-  red: "FFF2F0 FFE2DE FFC6C0 FFA299 FA746B EF4944 D72D2D B42025 921D24 761B23",
-  orange:
-    "FFF4EB FFE6D0 FFCEA8 FFAD72 FF883E F96718 DA4A08 B3370A 8F2D11 712710",
-  amber:
-    "FFFAEB FFF1C8 FFE287 FFCE52 FFB925 F09A09 CC7103 A55107 863E0D 6D330D",
-  lime: "F6FCEB E8F9C9 D2EF96 B3E357 92CD2E 71AF14 528A0B 406B0E 365511 2A4512",
-  green:
-    "ECFCF1 D5F8E1 B0EFC8 7FE0AA 45CA86 20B16C 118D54 0D6D44 105739 104731",
-  teal: "ECFCF9 CBF7EF 99EEE2 58DFCC 28C7B4 0EAC9D 07877D 086C66 0C5653 0B4343",
-  cyan: "EBFBFF CEF4FB A0E7F5 64D5EB 26BBD9 0C9FBE 057F9C 0A657F 0D5068 0F4056",
-  blue: "EFF6FF DBEBFF BCD9FF 8BBEFF 569AFF 307BFA 1E5DE5 1C48B9 1C3B90 172F68",
-  indigo:
-    "F0F3FF E1E6FF C9D2FF A6B4FF 818EFC 6067EF 4847D8 3A36B5 322F91 2B2B70",
-  violet:
-    "F6F3FF ECE6FF DDD0FF C4AEFF A885FF 8C5AF5 763BE2 612ABA 502598 41217B",
-  purple:
-    "FCF2FF F6E3FF EFC8FF E0A2FF CD73FA B54BED 9B2DD2 7F22AE 691E8C 531B70",
-  pink: "FFF1F7 FFDEEE FFC3E0 FF99C8 FB66AC ED408F D52172 AF175C 90184F 751740",
-};
-export const palette = Object.fromEntries(
-  Object.entries(ramps).map(([name, row]) => [
-    name,
-    Object.fromEntries(
-      row
-        .split(" ")
-        .map((hex, i) => [i === 0 ? 50 : i * 100, "#" + hex.toLowerCase()]),
-    ),
-  ]),
-);
 
 // Official sign-in artwork, not a recolorable product icon.
 // https://developers.google.com/static/identity/images/g-logo.png

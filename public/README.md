@@ -8,7 +8,15 @@
 
 > https://raw.githubusercontent.com/wondesignstudio/roots/main/public/llms-full.txt 를 읽고 Roots로 알림 설정 화면을 만들어 줘. 기존 브랜드를 유지하고 SettingsPage 예제에서 시작해 줘. 모바일과 데스크톱에서 저장 실패와 재시도까지 확인해 줘.
 
-웹을 읽지 못하는 도구에는 [통합 TXT](public/llms-full.txt)를 첨부하세요. [전체 자료 ZIP](https://wondesignstudio.github.io/roots/roots-ai-0.10.3.zip)에는 예제, 규격, 원본 JSON과 사용 문서가 포함됩니다. 코드 도구에서는 [선택적 Roots 스킬](skills/roots/SKILL.md)을 사용할 수 있습니다.
+웹을 읽지 못하는 도구에는 [통합 TXT](public/llms-full.txt)를 첨부하세요. [전체 자료 ZIP](https://wondesignstudio.github.io/roots/roots-ai-0.11.0.zip)에는 예제, 규격, 원본 JSON과 사용 문서가 포함됩니다. 코드 도구에서는 [선택적 Roots 스킬](skills/roots/SKILL.md)을 사용할 수 있습니다.
+
+## v0.11.0 · 컴포넌트 가이드와 상태 색상
+
+[Button](https://wondesignstudio.github.io/roots/#/Button/hierarchy) 등 81개 상세 페이지에서 구성, 우선순위, 간격과 적용 조건을 확인하고 목차 링크를 공유할 수 있습니다. 같은 기준을 registry.json의 design과 개별 Markdown에 담았습니다.
+
+[Checkbox](https://wondesignstudio.github.io/roots/#/Checkbox)에는 크기, 굵기, 행 전체 선택과 일부 선택을 추가했습니다. [Card](https://wondesignstudio.github.io/roots/#/Card/radius)와 ListCard의 안쪽 모서리는 바깥 반경에서 여백을 뺍니다. 단독 썸네일은 12px입니다.
+
+[Notice](https://wondesignstudio.github.io/roots/#/Notice)와 Badge에서 정보, 완료, 주의, 오류를 구분합니다. 제목은 title, 후속 행동은 actionLabel과 onAction, 닫기는 onClose로 설정합니다. 기존에 danger, success, warning을 중립색으로 사용했다면 실제 의미에 맞게 neutral 또는 기본 동작 색상으로 변경하세요.
 
 ## v0.10.3 · 다크네이비와 Snackbar
 
@@ -39,10 +47,10 @@ ZIP의 `index.html`을 열어 동작을 확인하세요. 제품에는 `roots.css
 
 ## React에서 사용하기
 
-React 18.3 또는 19와 React DOM을 쓰는 ESM 프로젝트에서 실행하세요. 최신 검증본은 [AI 가이드의 React 설치](https://wondesignstudio.github.io/roots/#/guide) 또는 [registry.json](public/registry.json)의 `install` 명령으로 설치합니다. 파일 이름에 빌드 식별자가 들어가므로 기존 프로젝트의 설치 버전은 유지됩니다. 아래 명령은 v0.10.3 릴리스에 고정합니다.
+React 18.3 또는 19와 React DOM을 쓰는 ESM 프로젝트에서 실행하세요. 최신 검증본은 [AI 가이드의 React 설치](https://wondesignstudio.github.io/roots/#/guide) 또는 [registry.json](public/registry.json)의 `install` 명령으로 설치합니다. 파일 이름에 빌드 식별자가 들어가므로 기존 프로젝트의 설치 버전은 유지됩니다. 아래 명령은 v0.11.0 릴리스에 고정합니다.
 
 ```sh
-npm install https://github.com/wondesignstudio/roots/releases/download/v0.10.3/roots-ui-0.10.3.tgz
+npm install https://github.com/wondesignstudio/roots/releases/download/v0.11.0/roots-ui-0.11.0.tgz
 ```
 
 ```tsx

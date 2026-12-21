@@ -50,6 +50,9 @@ try {
       );
     const check = async (loc) => {
       await loc.waitFor({ state: "visible" });
+      await loc.evaluate((e) =>
+        e.scrollIntoView({ block: "center", behavior: "instant" }),
+      );
       const r = await loc.boundingBox();
       assert.ok(
         r.x >= -1 &&
@@ -580,7 +583,9 @@ try {
       await control.focus();
       const popup = ui.locator(".roots-fly,.roots-tip");
       await popup.waitFor();
-      await popup.scrollIntoViewIfNeeded();
+      await popup.evaluate((e) =>
+        e.scrollIntoView({ block: "center", behavior: "instant" }),
+      );
       const bounds = await popup.boundingBox();
       assert.ok(
         bounds.x >= -1 &&

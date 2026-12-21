@@ -218,7 +218,7 @@ try {
           return issues;
         });
         assert.deepEqual(findings, []);
-        assert.equal(await p.locator(".tone-row").count(), 17);
+        assert.equal(await p.locator(".tone-row").count(), 23);
         assert.equal(await p.locator(".foundation-section").count(), 8);
         await p.locator(".space-fields select").first().selectOption("24");
         await p.locator(".space-fields select").last().selectOption("32");

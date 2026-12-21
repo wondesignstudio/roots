@@ -324,7 +324,7 @@ function CardBody({
     <>
       <Thumbnail {...media} ratio={horizontal ? "square" : media.ratio} />
       <span className="roots-card-copy">
-        {badge && <Badge>{badge}</Badge>}
+        {badge && <Badge tone="neutral">{badge}</Badge>}
         <strong>{title}</strong>
         {description && <small>{description}</small>}
         {children}

@@ -1,3 +1,4 @@
+import { CornerDemo } from "./GuideFigures";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   Copy,
@@ -21,6 +22,7 @@ import {
   Loading,
   type StackSpace,
 } from "../kit";
+import { StatusExamples } from "./ComponentGuide";
 import t from "../../public/tokens.json";
 import "../../public/specimens.css";
 import "./foundation.css";
@@ -133,9 +135,9 @@ function Spacing() {
               gap={Number(gap) as StackSpace}
               padding={Number(pad) as StackSpace}
             >
-              <Badge>기획</Badge>
-              <Badge>디자인</Badge>
-              <Badge>개발</Badge>
+              <Badge tone="neutral">기획</Badge>
+              <Badge tone="neutral">디자인</Badge>
+              <Badge tone="neutral">개발</Badge>
             </Stack>
           </div>
         </div>
@@ -319,6 +321,7 @@ function Color() {
     ["ink", "canvas"],
     ["muted", "canvas"],
     ["onAction", "action"],
+    ["info", "infoSoft"],
     ["danger", "dangerSoft"],
     ["success", "successSoft"],
     ["warning", "warningSoft"],
@@ -328,6 +331,18 @@ function Color() {
       id="color"
       intro="제품과 차트에 쓸 12개 색상 계열입니다. 색을 선택하면 HEX 값과 글자 명암비를 확인하고 CSS 변수를 복사할 수 있습니다."
     >
+      <h3>상태를 전달하는 색</h3>
+      <p>
+        일반 동작과 선택은 네이비와 쿨그레이로 유지합니다. 아래는 파일 업로드의
+        네 가지 상황입니다. 오른쪽 위에서 테마를 바꾸면 같은 역할이 다른 밝기로
+        표시됩니다.
+      </p>
+      <StatusExamples />
+      <p>
+        기본색은 글자와 아이콘에, Soft는 배경에, Line은 구분선에 씁니다. 오류가
+        난 입력창에는 선명한 danger 선과 수정 방법을 함께 표시합니다.
+      </p>
+      <h3>분류와 데이터에 쓰는 원색</h3>
       <Spectrum />
       <p className="rule-text">
         명암비는 흰색과 라이트 테마의 본문색({navyHex.toUpperCase()})으로
@@ -410,6 +425,22 @@ export function Foundations({ motion }: { motion: ReactNode }) {
         id="radius"
         intro="작은 요소에서 큰 면으로 갈수록 모서리를 넓게 둡니다. 화면 가장자리에 붙는 면은 직각으로 맞춥니다."
       >
+        <h3>Concentric corners</h3>
+        <p>
+          같은 반경을 반복하면 두 원호의 중심이 어긋나 모서리에서 여백이
+          두꺼워집니다. 안쪽 반경에서 여백만큼을 줄이면 곡선도 직선도 같은
+          간격으로 이어집니다. 점은 각 원호의 중심입니다.
+        </p>
+        <CornerDemo />
+        <p>
+          간격에는 실제 테두리 두께까지 포함합니다. 여백이 반경보다 크면
+          계산값은 0에서 멈춥니다. 가까이 맞닿지 않는 독립 버튼이나 원, 캡슐에는
+          각 요소의 규격을 씁니다.{" "}
+          <a href="https://developer.apple.com/documentation/swiftui/concentricrectangle">
+            Apple의 동심원 기준 ↗
+          </a>
+        </p>
+        <h3>Radius scale</h3>
         <div className="shape-grid">
           {entries(t.radius).map(([n, v]) => (
             <div key={n}>

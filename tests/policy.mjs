@@ -11,6 +11,10 @@ for (const rule of [
   "color:hsl(210 20% 0%)",
   "font:12px/17px sans-serif",
   "padding:5px",
+  "border-radius:var(--roots-corner-card-inset)",
+  "padding:var(--roots-corner-list-inner)",
+  "border-radius:var(--roots-corner-unknown-inner)",
+  "--roots-corner-card-inner:12px",
   "transition: transform 90ms ease",
   "transition-duration:var(--roots-duration-tiny)",
   "--roots-ease-layout:ease-in",
@@ -83,14 +87,16 @@ for (const [mode, roles] of Object.entries(themes)) {
   for (const [key, value] of Object.entries(roles)) {
     assert.match(value, /^#[0-9a-f]{6}$/);
     const [r, g, b] = channels(value);
-    assert.ok(
-      value === "#ffffff" ||
-        (r < g &&
-          g < b &&
-          b - r <= (r < 100 ? 20 : 48) &&
-          lightness(value) >= lightness(floor)),
-      mode + " " + key + " 네이비·쿨그레이 규격",
-    );
+    assert.ok(lightness(value) >= lightness(floor), mode + " " + key);
+    if (!/^(info|success|warning|danger)(Soft|Line)?$/.test(key))
+      assert.ok(
+        value === "#ffffff" ||
+          (r < g &&
+            g < b &&
+            b - r <= (r < 100 ? 20 : 48) &&
+            lightness(value) >= lightness(floor)),
+        mode + " " + key + " 네이비·쿨그레이 규격",
+      );
     assert.equal(themeTokens[mode][key].$value.hex, value);
   }
   for (const [fg, bg] of [
@@ -99,6 +105,12 @@ for (const [mode, roles] of Object.entries(themes)) {
     ["muted", "surface"],
     ["onAction", "action"],
     ["onAction", "pressed"],
+    ...["info", "success", "warning", "danger"].flatMap((role) => [
+      [role, "surface"],
+      [role, "canvas"],
+      [role, "subtle"],
+    ]),
+    ["info", "infoSoft"],
     ["danger", "dangerSoft"],
     ["success", "successSoft"],
     ["warning", "warningSoft"],

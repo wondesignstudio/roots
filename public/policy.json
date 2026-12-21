@@ -7,8 +7,39 @@
     16,
     20,
     24,
+    28,
+    32,
+    36,
+    40,
     999
   ],
+  "corners": {
+    "card": {
+      "outer": 24,
+      "inset": 16,
+      "inner": 8
+    },
+    "list": {
+      "outer": 20,
+      "inset": 12,
+      "inner": 8
+    },
+    "options": {
+      "outer": 24,
+      "inset": 12,
+      "inner": 12
+    },
+    "insetPanel": {
+      "outer": 28,
+      "inset": 16,
+      "inner": 12
+    },
+    "largePanel": {
+      "outer": 36,
+      "inset": 24,
+      "inner": 12
+    }
+  },
   "stroke": [
     1,
     2,

@@ -5,7 +5,15 @@ import { fileURLToPath } from "node:url";
 import postcss from "postcss";
 import parse from "postcss-value-parser";
 import ts from "typescript";
-import { scales, motion } from "./tokens.mjs";
+import { scales, motion, corners } from "./tokens.mjs";
+const cornerValues = { space: new Set(), radius: new Set() };
+for (const name of Object.keys(corners)) {
+  const id = name.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
+  for (const field of ["inner", "outer", "inset"])
+    cornerValues[field === "inset" ? "space" : "radius"].add(
+      "var(--roots-corner-" + id + "-" + field + ")",
+    );
+}
 export const allowSpace = Object.freeze([
   0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 48, 56, 64, 72, 80, 96,
 ]);
@@ -89,7 +97,7 @@ export function inspectCSS(source, file = "input.css") {
       report(d, "소수점 금지");
     if (
       p.startsWith("--roots-") &&
-      /^(?:space|height|font|radius|stroke|duration|ease)-/.test(
+      /^(?:space|corner|height|font|radius|stroke|duration|ease)-/.test(
         p.slice("--roots-".length),
       )
     )
@@ -110,6 +118,7 @@ export function inspectCSS(source, file = "input.css") {
       for (const x of parts) {
         if (x === "0" || (p.startsWith("margin") && x === "auto")) continue;
         if (
+          !cornerValues[family]?.has(x) &&
           !scales[family].some(
             (n) => x === "var(--roots-" + family + "-" + n + ")",
           )

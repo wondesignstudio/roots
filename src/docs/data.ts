@@ -14,6 +14,15 @@ export type Item = {
   reference: string | null;
   ko: string;
   description: string;
+  design: {
+    layout?: string;
+    parts: string[];
+    states: string[];
+    interaction: string;
+    hierarchy: string;
+    gap: string;
+    customize: string;
+  };
   usage: string;
   avoid: string;
   a11y: string;
@@ -75,6 +84,13 @@ export const agentText = (i: Item) =>
     i.description,
     i.usage,
     i.avoid,
+    "구성 " + i.design.parts.join(", "),
+    "상태 " + i.design.states.join(", "),
+    ...(i.design.layout ? [i.design.layout] : []),
+    i.design.interaction,
+    i.design.hierarchy,
+    i.design.gap,
+    i.design.customize,
     i.a11y,
     "구현 경로 " + i.source,
     "예제 입력 " + JSON.stringify(i.props),

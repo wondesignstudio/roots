@@ -1,6 +1,7 @@
 import { useState, useId, useRef, type ReactNode } from "react";
 import { Search, X } from "lucide-react";
 import {
+  Button,
   TextField,
   Switch,
   statusIcons,
@@ -107,20 +108,44 @@ export function SearchField({
 }
 export function Notice({
   tone = "info",
+  title,
+  actionLabel,
+  onAction,
+  onClose,
   children,
 }: {
   tone?: Tone;
+  title?: string;
+  actionLabel?: string;
+  onAction?: () => void;
+  onClose?: () => void;
   children: ReactNode;
 }) {
   const Icon = statusIcons[tone];
   return (
-    <div
-      className="roots-notice"
-      data-tone={tone}
-      role={tone === "danger" ? "alert" : "status"}
-    >
+    <div className="roots-notice" data-tone={tone}>
       <Icon aria-hidden size={20} />
-      <span>{children}</span>
+      <div className="roots-notice-body">
+        <div role={tone === "danger" ? "alert" : "status"}>
+          {title && <strong>{title}</strong>}
+          <div>{children}</div>
+        </div>
+        {actionLabel && onAction && (
+          <Button size="medium" variant="outline" onClick={onAction}>
+            {actionLabel}
+          </Button>
+        )}
+      </div>
+      {onClose && (
+        <Button
+          iconOnly
+          aria-label="안내 닫기"
+          variant="ghost"
+          onClick={onClose}
+        >
+          <X size={20} aria-hidden />
+        </Button>
+      )}
     </div>
   );
 }

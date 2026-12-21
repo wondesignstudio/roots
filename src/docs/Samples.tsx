@@ -196,7 +196,7 @@ const demos: Record<string, ReactNode> = {
         활성
       </Badge>
       <Badge tone="info">NEW</Badge>
-      <Badge tone="danger">필수</Badge>
+      <Badge tone="danger">오류</Badge>
     </div>
   ),
   Tabs: (
@@ -224,9 +224,9 @@ const demos: Record<string, ReactNode> = {
   ),
   Stack: (
     <Stack gap={8}>
-      <Badge>기획</Badge>
-      <Badge tone="success">디자인</Badge>
-      <Badge tone="warning">개발</Badge>
+      <Badge tone="neutral">기획</Badge>
+      <Badge tone="neutral">디자인</Badge>
+      <Badge tone="neutral">개발</Badge>
     </Stack>
   ),
   Slider: (

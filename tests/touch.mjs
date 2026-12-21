@@ -140,9 +140,11 @@ try {
     }
     await p.goto(base + "Carousel");
     if (!cdp) {
-      await p.locator(".roots-carousel [aria-label='다음 슬라이드']").tap();
+      await p
+        .locator(".instance .roots-carousel [aria-label='다음 슬라이드']")
+        .tap();
     } else {
-      const slide = p.locator(".roots-slides");
+      const slide = p.locator(".instance .roots-slides");
       await slide.evaluate((el) => el.scrollIntoView({ block: "center" }));
       const box = await slide.boundingBox();
       const x = Math.round(box.x + box.width / 2),
@@ -159,20 +161,27 @@ try {
         });
     }
     await p
-      .locator(".roots-carousel [role=status]")
+      .locator(".instance .roots-carousel [role=status]")
       .filter({ hasText: "2 / 3" })
       .waitFor();
     await p.goto(base + "Calendar");
-    await p.locator('.roots-days [aria-label^="2026-12-22"]').tap();
+    await p.locator('.instance .roots-days [aria-label^="2026-12-22"]').tap();
     assert.equal(
-      await p.locator(".roots-month-note [role=status]").innerText(),
+      await p.locator(".instance .roots-month-note [role=status]").innerText(),
       "2026-12-22",
     );
     await p.goto(base + "DataGrid");
-    await p.locator('.roots-grid [aria-label="화면 설계 수정"]').tap();
-    await p.locator(".roots-grid form input").first().fill("모바일 설계");
-    await p.locator(".roots-grid form button[type=submit]").tap();
-    await p.locator('.roots-grid [aria-label="모바일 설계 수정"]').waitFor();
+    await p
+      .locator('.instance .roots-grid [aria-label="화면 설계 수정"]')
+      .tap();
+    await p
+      .locator(".instance .roots-grid form input")
+      .first()
+      .fill("모바일 설계");
+    await p.locator(".instance .roots-grid form button[type=submit]").tap();
+    await p
+      .locator('.instance .roots-grid [aria-label="모바일 설계 수정"]')
+      .waitFor();
     await p.goto(base + "Thumbnail");
     const thumb = p.locator(".instance .roots-thumb");
     await thumb.waitFor();

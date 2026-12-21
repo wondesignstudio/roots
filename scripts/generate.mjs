@@ -9,6 +9,7 @@ import {
 } from "node:fs";
 import {
   themes,
+  corners,
   googleLogo,
   googleSignIn,
   palette,
@@ -22,7 +23,7 @@ import {
   controlSizes,
 } from "./tokens.mjs";
 import original from "./catalog.mjs";
-import additions, { files } from "./additions.mjs";
+import additions, { files, designs } from "./additions.mjs";
 const catalog = original.concat(additions);
 const source = "https://montage.wanted.co.kr/docs/components";
 const groups = JSON.parse(read("scripts/montage.json", "utf8"));
@@ -81,6 +82,17 @@ const colors = (o) =>
       },
     ]),
   );
+tokens.corners = corners;
+for (const [key, pair] of Object.entries(corners)) {
+  for (const [role, value] of Object.entries(pair)) {
+    dims["corner-" + kebab(key) + "-" + role] =
+      "var(--roots-" +
+      (role === "inset" ? "space" : "radius") +
+      "-" +
+      value +
+      ")";
+  }
+}
 tokens.motion = {};
 for (const [key, value] of Object.entries(motion)) {
   dims["duration-" + key] = value.duration + "ms";
@@ -233,6 +245,7 @@ for (const x of stackSpace)
       "); }\n";
 save("policy", {
   radius: scales.radius,
+  corners,
   stroke: scales.stroke,
   weights,
   controlSizes,
@@ -296,6 +309,7 @@ const all = catalog.map(
     props,
     controls,
     slots,
+    design: designs[name],
     ...(mapped.get(name) ?? { category: "Roots", reference: null }),
     source:
       files[name] ??
@@ -310,6 +324,7 @@ const all = catalog.map(
   }),
 );
 for (const item of all) {
+  if (!item.design) throw Error("Missing design " + item.name);
   if (item.dependsOn.some((d) => !all.find((a) => a.name === d)))
     throw Error("unknown dependency " + item.name);
 }

@@ -208,17 +208,28 @@ export function InPageNavigation({
       )
         return;
       requested.current = null;
+      const focused = sections.findIndex(
+        (el) =>
+          el &&
+          document.activeElement === el &&
+          el.getBoundingClientRect().top >= offset - 1 &&
+          el.getBoundingClientRect().top < innerHeight,
+      );
       if (sections.some(Boolean))
         set(
           scrollY + innerHeight >= document.documentElement.scrollHeight - 1
-            ? ids.length - 1
+            ? focused >= 0
+              ? focused
+              : ids.length - 1
             : last,
         );
     };
     update();
+    document.addEventListener("focusin", update);
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     return () => {
+      document.removeEventListener("focusin", update);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
@@ -238,7 +249,10 @@ export function InPageNavigation({
             if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
             const el = document.getElementById(ids[i]);
             onNavigate?.(ids[i]);
-            if (hrefPrefix === "#" && (el || onNavigate)) {
+            if (
+              (hrefPrefix === "#" || location.hash === hrefPrefix + ids[i]) &&
+              (el || onNavigate)
+            ) {
               e.preventDefault();
               const jump = () => {
                 const target = document.getElementById(ids[i]);
@@ -259,8 +273,7 @@ export function InPageNavigation({
               };
               if (el) jump();
               else requestAnimationFrame(jump);
-            } else if (el && location.hash === hrefPrefix + ids[i])
-              el.scrollIntoView();
+            }
           }}
         >
           {icons?.[i]}
