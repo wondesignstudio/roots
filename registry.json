@@ -1,7 +1,7 @@
 {
-  "version": "0.10.2",
-  "revision": "34720b92efe09203",
-  "install": "npm install https://wondesignstudio.github.io/roots/roots-ui-34720b92efe09203.tgz",
+  "version": "0.10.3",
+  "revision": "2c0934aecd7932c4",
+  "install": "npm install https://wondesignstudio.github.io/roots/roots-ui-2c0934aecd7932c4.tgz",
   "package": "@roots/ui",
   "coverage": {
     "source": "https://montage.wanted.co.kr/docs/components",
@@ -1062,7 +1062,7 @@
       "layer": "Molecules",
       "ko": "스낵바",
       "description": "작업 결과와 되돌릴 행동을 함께 제공합니다.",
-      "usage": "결과와 실행 취소를 한 줄로 연결하세요.",
+      "usage": "최대 너비는 440px이고 작은 화면에서는 좌우로 16px씩 띄웁니다. 한 줄에 들어가지 않으면 실행 취소와 닫기를 함께 다음 줄 오른쪽에 배치합니다.",
       "avoid": "결정이 필요한 작업을 자동으로 닫지 마세요.",
       "a11y": "기본값은 수동 닫기이고 Esc와 닫기 버튼을 지원합니다.",
       "dependsOn": [

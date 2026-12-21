@@ -1,6 +1,6 @@
 # ProgressTracker · 단계 표시
 
-Roots 0.10.2 · Molecules · Navigations
+Roots 0.10.3 · Molecules · Navigations
 
 작업 순서와 현재 단계를 보여줍니다. 현재 단계를 1부터 지정하세요.
 

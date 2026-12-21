@@ -1,6 +1,6 @@
 # TextButton · 텍스트 버튼
 
-Roots 0.10.2 · Atoms · Actions
+Roots 0.10.3 · Atoms · Actions
 
 글자로 보조 동작을 제시합니다. 제목 옆에 더 보기 같은 동작을 배치하세요.
 

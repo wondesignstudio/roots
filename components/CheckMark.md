@@ -1,6 +1,6 @@
 # CheckMark · 체크 마크
 
-Roots 0.10.2 · Atoms · Selection And Input
+Roots 0.10.3 · Atoms · Selection And Input
 
 읽음이나 확인 여부를 간결하게 표시합니다. 하나의 확인 문장과 함께 사용하세요.
 
