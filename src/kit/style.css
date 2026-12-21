@@ -202,11 +202,11 @@
 .roots-choice svg {
   visibility: hidden;
 }
-.roots-choice input:is(:checked, :indeterminate) + span svg {
+.roots-choice input:is(:checked, [type="checkbox"]:indeterminate) + span svg {
   visibility: visible;
 }
 .roots-switch input:checked + span,
-.roots-choice input:is(:checked, :indeterminate) + span {
+.roots-choice input:is(:checked, [type="checkbox"]:indeterminate) + span {
   background: var(--roots-action);
   box-shadow: none;
 }
@@ -465,7 +465,7 @@
     border: var(--roots-stroke-1) solid ButtonText;
   }
   .roots-switch span:before,
-  .roots-choice input:is(:checked, :indeterminate) + span {
+  .roots-choice input:is(:checked, [type="checkbox"]:indeterminate) + span {
     background: Highlight;
     forced-color-adjust: none;
   }
@@ -643,7 +643,7 @@
       transform var(--roots-duration-layout) var(--roots-ease-layout),
       opacity var(--roots-duration-feedback) var(--roots-ease-feedback);
   }
-  .roots-choice input:not(:checked) + span svg {
+  .roots-choice input:not(:checked, :indeterminate) + span svg {
     visibility: visible;
     opacity: 0;
     transform: scale(60%);

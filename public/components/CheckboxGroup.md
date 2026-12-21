@@ -1,6 +1,6 @@
 # CheckboxGroup · 체크박스 그룹
 
-Roots 0.11.0 · Molecules · Roots
+Roots 0.11.1 · Molecules · Roots
 
 서로 독립된 항목을 여러 개 선택합니다. 각 항목에 고유한 이름을 붙입니다. 체크한 값은 화면의 항목 순서로 전달합니다.
 

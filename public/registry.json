@@ -1,7 +1,7 @@
 {
-  "version": "0.11.0",
-  "revision": "692eb3c75e38f04a",
-  "install": "npm install https://wondesignstudio.github.io/roots/roots-ui-692eb3c75e38f04a.tgz",
+  "version": "0.11.1",
+  "revision": "a0f61c9a0b2a0ba6",
+  "install": "npm install https://wondesignstudio.github.io/roots/roots-ui-a0f61c9a0b2a0ba6.tgz",
   "package": "@roots/ui",
   "coverage": {
     "source": "https://montage.wanted.co.kr/docs/components",

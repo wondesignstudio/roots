@@ -1,6 +1,6 @@
 # SegmentedControl · 세그먼트 컨트롤
 
-Roots 0.11.0 · Molecules · Selection And Input
+Roots 0.11.1 · Molecules · Selection And Input
 
 한 가지 표시 방식을 빠르게 고릅니다. 비슷한 길이의 선택지를 사용하세요.
 

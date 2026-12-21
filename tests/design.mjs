@@ -102,10 +102,36 @@ try {
     assert.ok(
       await p.locator(".instance input").evaluate((e) => e.indeterminate),
     );
+    assert.equal(
+      await p
+        .locator(".instance input + span svg")
+        .evaluate((e) => getComputedStyle(e).opacity),
+      "1",
+    );
     await p.locator(".instance input").click();
     assert.ok(
       await p.locator(".instance input").evaluate((e) => !e.indeterminate),
     );
+    await p.goto(base + "Radio/states");
+    const radio = p.locator('.instance input[type="radio"]').first();
+    await radio.waitFor({ state: "attached" });
+    const paint = await radio.evaluate((el) => {
+      const input = el.cloneNode();
+      input.name = "isolated-empty-radio";
+      input.checked = false;
+      const mark = el.nextElementSibling.cloneNode(true);
+      const label = document.createElement("label");
+      label.className = "roots-choice";
+      label.append(input, mark);
+      document.body.append(label);
+      const empty = getComputedStyle(mark).boxShadow;
+      input.checked = true;
+      const filled = getComputedStyle(mark).boxShadow;
+      label.remove();
+      return [empty, filled];
+    });
+    assert.match(paint[0], /inset/);
+    assert.equal(paint[1], "none");
     for (const [name, outer, inset] of [
       ["Card", 24, 16],
       ["ListCard", 20, 12],

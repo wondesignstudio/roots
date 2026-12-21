@@ -1,6 +1,6 @@
 # ListCard · 목록 카드
 
-Roots 0.11.0 · Molecules · Contents
+Roots 0.11.1 · Molecules · Contents
 
 이미지 옆에 제목과 메타 정보를 배치합니다. 세로 목록에서 같은 종류의 항목을 비교할 때 씁니다.
 

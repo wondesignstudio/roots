@@ -1,6 +1,6 @@
 # Snackbar · 스낵바
 
-Roots 0.11.0 · Molecules · Feedback
+Roots 0.11.1 · Molecules · Feedback
 
 작업 결과와 되돌릴 행동을 함께 제공합니다. 최대 너비는 440px이고 작은 화면에서는 좌우로 16px씩 띄웁니다. 한 줄에 들어가지 않으면 실행 취소와 닫기를 함께 다음 줄 오른쪽에 배치합니다.
 

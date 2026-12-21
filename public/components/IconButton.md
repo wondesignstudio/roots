@@ -1,6 +1,6 @@
 # IconButton · 아이콘 버튼
 
-Roots 0.11.0 · Atoms · Actions
+Roots 0.11.1 · Atoms · Actions
 
 아이콘으로 짧은 동작을 실행합니다. 공간이 좁고 동작이 익숙할 때 씁니다.
 

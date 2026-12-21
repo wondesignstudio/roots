@@ -1,6 +1,6 @@
 # NotificationSettings · 알림 그룹
 
-Roots 0.11.0 · Organisms · Roots
+Roots 0.11.1 · Organisms · Roots
 
 관련된 알림 설정을 한 그룹에서 다룹니다. 부모가 두 설정 값을 관리하고 저장 시점을 결정합니다.
 
