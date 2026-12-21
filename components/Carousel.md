@@ -1,6 +1,6 @@
 # Carousel · 캐러셀
 
-Roots 0.10.0 · Organisms · Roots
+Roots 0.10.1 · Organisms · Roots
 
 카드나 이미지를 한 장씩 넘겨 봅니다. 좌우로 쓸거나 화살표를 누르세요. items에 이미지, 카드 또는 텍스트를 넣을 수 있습니다.
 

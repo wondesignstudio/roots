@@ -1,6 +1,6 @@
 # Chip · 칩
 
-Roots 0.10.0 · Atoms · Actions
+Roots 0.10.1 · Atoms · Actions
 
 키워드 하나를 선택하거나 해제합니다. 여러 관심사를 독립적으로 고를 때 사용하세요.
 

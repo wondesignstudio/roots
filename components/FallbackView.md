@@ -1,6 +1,6 @@
 # FallbackView · 빈 화면
 
-Roots 0.10.0 · Molecules · Feedback
+Roots 0.10.1 · Molecules · Feedback
 
 비어 있는 이유와 다음 행동을 안내합니다. 검색 결과가 없거나 처음 방문했을 때 씁니다.
 

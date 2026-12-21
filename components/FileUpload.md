@@ -1,6 +1,6 @@
 # FileUpload · 파일 업로드
 
-Roots 0.10.0 · Organisms · Roots
+Roots 0.10.1 · Organisms · Roots
 
 파일별 전송 진행률을 확인하고 취소하거나 다시 시도합니다. 예제는 기기 안에서 동작합니다. 제품에서는 multipartUpload의 경로를 서버 주소로 교체하거나 upload 함수를 제공하세요.
 

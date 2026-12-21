@@ -1,6 +1,6 @@
 # GoogleSignInButton · Google 로그인 버튼
 
-Roots 0.10.0 · Atoms · Roots
+Roots 0.10.1 · Atoms · Roots
 
 Google 계정으로 서비스를 계속 이용합니다. 인증은 onClick에서 시작하고 요청 중에는 loading을 켜세요. 취소·실패 시 finally에서 해제하세요. 예제는 실제 계정에 연결하지 않습니다.
 

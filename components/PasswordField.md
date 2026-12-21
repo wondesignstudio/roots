@@ -1,6 +1,6 @@
 # PasswordField · 비밀번호 입력
 
-Roots 0.10.0 · Molecules · Roots
+Roots 0.10.1 · Molecules · Roots
 
 입력을 가리고 필요할 때 내용을 확인합니다. 표시 버튼으로 확인합니다. 입력 영역을 떠나거나 Escape를 누르면 다시 가려집니다.
 

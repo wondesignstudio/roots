@@ -1,6 +1,6 @@
 # Breadcrumb · 경로 탐색
 
-Roots 0.10.0 · Molecules · Roots
+Roots 0.10.1 · Molecules · Roots
 
 상위 페이지와 현재 위치를 보여 줍니다. 마지막 항목은 현재 위치입니다. 앞선 항목에는 순서대로 실제 링크를 연결하세요.
 

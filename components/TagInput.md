@@ -1,6 +1,6 @@
 # TagInput · 태그 입력
 
-Roots 0.10.0 · Molecules · Roots
+Roots 0.10.1 · Molecules · Roots
 
 여러 검색어나 분류를 입력하고 하나씩 지웁니다. Enter 또는 쉼표로 추가합니다. 같은 문구는 중복되지 않으며 limit으로 최대 개수를 정합니다.
 

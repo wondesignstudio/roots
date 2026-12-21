@@ -1,6 +1,6 @@
 # Pagination · 페이지 이동
 
-Roots 0.10.0 · Molecules · Navigations
+Roots 0.10.1 · Molecules · Navigations
 
 번호나 화살표로 결과 페이지를 이동합니다. 페이지 번호는 1부터 시작합니다.
 

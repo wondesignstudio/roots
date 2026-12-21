@@ -1,6 +1,6 @@
 # VisuallyHidden · 화면 읽기용 문구
 
-Roots 0.10.0 · Atoms · Roots
+Roots 0.10.1 · Atoms · Roots
 
 화면에 보이지 않는 설명을 보조 기술에 전달합니다. 아이콘만 있는 버튼에 동작을 설명하는 문구를 넣습니다. 오른쪽 문구는 확인용입니다.
 

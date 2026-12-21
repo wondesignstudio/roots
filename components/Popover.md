@@ -1,6 +1,6 @@
 # Popover · 팝오버
 
-Roots 0.10.0 · Molecules · Presentation
+Roots 0.10.1 · Molecules · Presentation
 
 기준 버튼 가까이에 보충 설명을 펼칩니다. 본문의 흐름을 유지하면서 설명이 필요할 때 씁니다.
 

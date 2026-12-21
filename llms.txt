@@ -1,9 +1,9 @@
-# Roots 0.10.0
+# Roots 0.10.1
 
 React 18.3–19 · MIT · https://github.com/wondesignstudio/roots
 Install the versioned package in the target React project and import @roots/ui/style.css once. Keep the product identity and inherit the product font. For a match to the docs, use Pretendard Variable from pretendard@1.3.9.
 
-npm install https://wondesignstudio.github.io/roots/roots-ui-fd610e2e60be31a5.tgz
+npm install https://wondesignstudio.github.io/roots/roots-ui-b99232537234a4bb.tgz
 
 Start from the closest screen or component below. Each Markdown file includes its React example, usage, dependencies and accessibility notes. Read the installed lib/*.d.ts for actual props. Registry controls are demo values. Replace sample storage, uploads and handlers with product logic.
 Use Stack or approved spacing tokens. Avoid fractional lengths, negative spacing, inline styles and !important. Use neutral UI roles, shared motion and reduced motion. Preserve keyboard focus. Check mobile, desktop and error states. Run npx --no-install roots-check src on the adopted paths.
