@@ -1,6 +1,6 @@
 # ListCell · 목록 셀
 
-Roots 0.9.0 · Molecules · Contents
+Roots 0.10.0 · Molecules · Contents
 
 한 항목의 설명과 동작을 연결합니다. onAction을 넘기면 행 전체가 버튼이 됩니다.
 

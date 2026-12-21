@@ -1,6 +1,6 @@
 # InPageNavigation · 본문 목차
 
-Roots 0.9.0 · Molecules · Roots
+Roots 0.10.0 · Molecules · Roots
 
 본문 제목으로 이동하고 읽고 있는 위치를 표시합니다. 각 제목에 고유한 id와 tabIndex를 지정하세요. 고정 헤더 높이는 offset으로 맞춥니다.
 

@@ -1,6 +1,6 @@
 # TimePicker · 시간 선택
 
-Roots 0.9.0 · Atoms · Selection And Input
+Roots 0.10.0 · Atoms · Selection And Input
 
 기기의 시간 선택기로 시각을 입력합니다. 값은 HH:mm 형식입니다. 분 단위 제한에는 step을 사용하세요.
 
