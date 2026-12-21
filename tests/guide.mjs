@@ -11,7 +11,8 @@ const server = local
 const base =
   process.env.GUIDE_URL ||
   "http://127.0.0.1:" + server.httpServer.address().port + "/";
-const expected = "https://wondesignstudio.github.io/roots/llms-full.txt";
+const expected =
+  "https://raw.githubusercontent.com/wondesignstudio/roots/main/public/llms-full.txt";
 const read = (name) => readFileSync("public/" + name);
 const { components, version } = JSON.parse(read("registry.json"));
 const full = read("llms-full.txt").toString();

@@ -809,7 +809,8 @@ function MotionDemo() {
     </div>
   );
 }
-const aiUrl = "https://wondesignstudio.github.io/roots/llms-full.txt";
+const aiUrl =
+  "https://raw.githubusercontent.com/wondesignstudio/roots/main/public/llms-full.txt";
 const brief =
   aiUrl +
   "\n\n이 문서의 Roots 컴포넌트와 토큰으로 요청한 화면을 만들어 줘. 프로젝트의 기존 브랜드와 동작을 유지하고, 모바일과 데스크톱에서 확인해 줘.";
