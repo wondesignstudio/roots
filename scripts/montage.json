@@ -1,0 +1,61 @@
+{
+  "Actions": ["Action area", "Button", "Chip", "Icon button", "Text button"],
+  "Contents": [
+    "Accordion",
+    "Avatar",
+    "Avatar group",
+    "Card",
+    "Content badge",
+    "List card",
+    "List cell",
+    "Play badge",
+    "Section header",
+    "Table",
+    "Thumbnail"
+  ],
+  "Feedback": [
+    "Alert",
+    "Fallback view",
+    "Push badge",
+    "Section message",
+    "Snackbar",
+    "Toast"
+  ],
+  "Loading": ["Loading", "Skeleton"],
+  "Navigations": [
+    "Bottom navigation",
+    "Category",
+    "Page counter",
+    "Pagination",
+    "Pagination dots",
+    "Progress indicator",
+    "Progress tracker",
+    "Tab",
+    "Top navigation"
+  ],
+  "Presentation": [
+    "Autocomplete",
+    "Bottom sheet",
+    "Menu",
+    "Popover",
+    "Popup",
+    "Tooltip"
+  ],
+  "Selection And Input": [
+    "Check mark",
+    "Checkbox",
+    "Date picker",
+    "Filter button",
+    "Form control",
+    "Framed style",
+    "Radio",
+    "Search field",
+    "Segmented control",
+    "Select",
+    "Slider",
+    "Switch",
+    "Text area",
+    "Text field",
+    "Time picker"
+  ]
+}

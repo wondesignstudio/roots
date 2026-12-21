@@ -1,0 +1,4 @@
+interface:
+  display_name: "Roots"
+  short_description: "Roots 컴포넌트와 토큰으로 화면을 만들고 규격을 검증합니다"
+  default_prompt: "$roots로 알림 설정 화면을 만들고 모바일과 데스크톱에서 확인해 줘."

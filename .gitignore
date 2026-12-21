@@ -1,0 +1,9 @@
+node_modules/
+dist/
+lib/
+qa/
+*.tgz
+.DS_Store
+tests/examples.tsx
+.env*
+.npmrc
