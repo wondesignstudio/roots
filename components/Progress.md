@@ -1,6 +1,6 @@
 # Progress · 진행률
 
-Roots 0.11.0 · Atoms · Navigations
+Roots 0.11.1 · Atoms · Navigations
 
 전체 작업 중 마친 비율을 표시합니다. 분모가 정해진 작업에만 사용하세요.
 

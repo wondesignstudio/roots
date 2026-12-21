@@ -1,6 +1,6 @@
 # Divider · 구분선
 
-Roots 0.11.0 · Atoms · Roots
+Roots 0.11.1 · Atoms · Roots
 
 관련된 두 영역의 경계를 표시합니다. 문구를 비우면 실선만 표시됩니다. 순수 장식이면 장식용을 켜세요.
 

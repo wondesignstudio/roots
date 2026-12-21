@@ -1,9 +1,9 @@
-# Roots 0.11.0
+# Roots 0.11.1
 
 React 18.3–19 · MIT · https://github.com/wondesignstudio/roots
 Install the versioned package in the target React project and import @roots/ui/style.css once. Keep the product identity and inherit the product font. For a match to the docs, use Pretendard Variable from pretendard@1.3.9.
 
-npm install https://wondesignstudio.github.io/roots/roots-ui-692eb3c75e38f04a.tgz
+npm install https://wondesignstudio.github.io/roots/roots-ui-a0f61c9a0b2a0ba6.tgz
 
 Start from the closest screen or component below. Each Markdown file includes its React example, usage, dependencies and accessibility notes. Read the installed lib/*.d.ts for actual props. Registry controls are demo values. Replace sample storage, uploads and handlers with product logic.
 Use Stack or approved spacing tokens. For nested rounded rectangles sharing an edge inset use tokens.corners. Inner radius is max(0, outer radius minus total inset), including the border. Standalone thumbnails use 12px, card thumbnails 8px. Avoid fractional lengths, negative spacing, inline styles and !important. Use near-black, low-saturation navy and cool gray UI roles (never pure black, including shadows and scrims), shared motion and reduced motion. Use info, success, warning and danger with their matching Soft surface and Line border for feedback. Pair color with explicit text. Preserve keyboard focus. Check mobile, desktop and error states. Run npx --no-install roots-check src on the adopted paths.

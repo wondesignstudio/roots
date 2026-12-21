@@ -1,6 +1,6 @@
 # PlayBadge · 재생 배지
 
-Roots 0.11.0 · Atoms · Contents
+Roots 0.11.1 · Atoms · Contents
 
 영상임을 표시하고 재생 시간을 보여줍니다. 썸네일 위에 짧은 시간 정보를 올리세요.
 

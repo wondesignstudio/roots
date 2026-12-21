@@ -1,6 +1,6 @@
 # AvatarGroup · 아바타 그룹
 
-Roots 0.11.0 · Molecules · Contents
+Roots 0.11.1 · Molecules · Contents
 
 여러 참여자와 남은 인원을 보여줍니다. 참여자 이름을 실제 표시 순서로 보내세요.
 

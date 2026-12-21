@@ -1,6 +1,6 @@
 # Accordion · 아코디언
 
-Roots 0.11.0 · Molecules · Contents
+Roots 0.11.1 · Molecules · Contents
 
 제목을 눌러 관련 내용을 펼치거나 접습니다. 자주 묻는 질문처럼 독립적인 설명을 묶으세요.
 

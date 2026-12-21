@@ -1,6 +1,6 @@
 # Checkbox · 체크박스
 
-Roots 0.11.0 · Atoms · Selection And Input
+Roots 0.11.1 · Atoms · Selection And Input
 
 한 개 이상의 항목을 선택합니다. 여러 선택이 가능하거나 제출 전에 동의받을 때 사용하세요.
 

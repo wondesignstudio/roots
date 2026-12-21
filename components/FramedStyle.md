@@ -1,6 +1,6 @@
 # FramedStyle · 선택 프레임
 
-Roots 0.11.0 · Molecules · Selection And Input
+Roots 0.11.1 · Molecules · Selection And Input
 
 관련 정보를 묶고 전체 영역을 선택합니다. 선택 단위마다 제목과 요약을 제공합니다.
 

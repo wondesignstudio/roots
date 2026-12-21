@@ -1,6 +1,6 @@
 # DateRangePicker · 기간 입력
 
-Roots 0.11.0 · Molecules · Roots
+Roots 0.11.1 · Molecules · Roots
 
 시작일과 종료일을 함께 입력해 조회할 기간을 정합니다. 같은 날을 허용합니다. 시작일이 종료일을 지나면 입력값을 보존하고 종료일에 오류를 표시합니다.
 

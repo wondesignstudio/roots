@@ -1,6 +1,6 @@
 # FilterButton · 필터 버튼
 
-Roots 0.11.0 · Atoms · Selection And Input
+Roots 0.11.1 · Atoms · Selection And Input
 
 적용된 조건 수를 표시하고 필터를 엽니다. 선택한 개수와 필터 패널을 연결하세요.
 

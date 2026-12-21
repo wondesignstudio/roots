@@ -1,6 +1,6 @@
 # Select · 셀렉트
 
-Roots 0.11.0 · Atoms · Selection And Input
+Roots 0.11.1 · Atoms · Selection And Input
 
 정해진 목록에서 값을 고릅니다. 선택지가 많고 기본 공간이 작을 때 유용합니다.
 

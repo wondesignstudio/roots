@@ -1,6 +1,6 @@
 # Notice · 안내
 
-Roots 0.11.0 · Molecules · Feedback
+Roots 0.11.1 · Molecules · Feedback
 
 화면 안에서 상태 변화와 후속 행동을 설명합니다. 사용자가 보고 있는 항목 가까이에 두세요.
 
