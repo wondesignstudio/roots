@@ -3,11 +3,22 @@
 React 18.3–19 · MIT · https://github.com/wondesignstudio/roots
 Install the versioned package in the target React project and import @roots/ui/style.css once. Keep the product identity and inherit the product font. For a match to the docs, use Pretendard Variable from pretendard@1.3.9.
 
-npm install https://wondesignstudio.github.io/roots/roots-ui-a0f61c9a0b2a0ba6.tgz
+npm install https://wondesignstudio.github.io/roots/roots-ui-8fd1730a9f45229a.tgz
 
 Start from the closest screen or component below. Each Markdown file includes its React example, usage, dependencies and accessibility notes. Read the installed lib/*.d.ts for actual props. Registry controls are demo values. Replace sample storage, uploads and handlers with product logic.
 Use Stack or approved spacing tokens. For nested rounded rectangles sharing an edge inset use tokens.corners. Inner radius is max(0, outer radius minus total inset), including the border. Standalone thumbnails use 12px, card thumbnails 8px. Avoid fractional lengths, negative spacing, inline styles and !important. Use near-black, low-saturation navy and cool gray UI roles (never pure black, including shadows and scrims), shared motion and reduced motion. Use info, success, warning and danger with their matching Soft surface and Line border for feedback. Pair color with explicit text. Preserve keyboard focus. Check mobile, desktop and error states. Run npx --no-install roots-check src on the adopted paths.
 
+## 화면을 덜어내는 7가지 원칙
+먼저 사용자가 이 화면에서 결정할 일을 한 문장으로 적습니다. 요소를 하나씩 가려 보고, 판단과 조작에 지장이 없을 때만 덜어냅니다. 결제 금액과 삭제 결과는 미리 알립니다. 오류가 나면 해결 방법을 바로 보여 줍니다.
+- **불필요한 장식을 덜어냅니다** 칸소(Kanso) · 모든 상품에 ‘추천’ 배지가 붙으면 어떤 상품을 고를지 판단하기 어렵습니다. 이런 배지는 뺍니다. 구매 가능 여부가 달라지는 ‘품절’ 표시는 상품명과 가격 옆에 남깁니다.
+- **요점부터 보여 줍니다** 유겐(Yūgen) · 결제 화면에 총액과 다음 결제일을 바로 표시합니다. 할인 계산 과정은 ‘할인 내역 보기’에서 펼칩니다. 좁은 화면에서도 필수 문구는 자르지 않습니다.
+- **중요한 정보는 크게 보여 줍니다** 후킨세이(Fukinsei) · 목표 달성 여부를 확인하는 화면에서는 오늘의 달성률을 크게, 보조 수치는 작게 표시합니다. 같은 비중의 요금제를 비교할 때는 항목의 크기와 정렬을 맞춥니다.
+- **한 번에 한 행동을 강조합니다** 시부이(Shibui) · 주문서에서는 ‘결제하기’에 채운 버튼을 쓰고 ‘쿠폰 적용’은 보조 버튼으로 둡니다. 오류를 알리는 색과 키보드 포커스는 그대로 유지합니다.
+- **여백과 정렬로 먼저 묶습니다** 시젠(Shizen) · 알림 설정에서 항목명과 설명은 가깝게 두고 다음 항목과는 더 띄웁니다. 선을 빼니 어느 스위치가 어느 항목에 속하는지 모호하다면 구분선을 남깁니다.
+- **움직임은 한 번에 하나씩 씁니다** 세이자쿠(Seijaku) · 저장 직후에는 완료 아이콘만 움직입니다. 문구와 다음 버튼까지 차례로 나타나게 하면 사용자는 기다려야 합니다. 결과를 즉시 읽고 다음 행동을 할 수 있게 합니다. 동작 줄이기 설정에서는 전환을 생략합니다.
+- **익숙한 화면에서 한 곳만 바꿉니다** 다츠조쿠(Datsuzoku) · 마이페이지에서 주문 현황을 더 빨리 찾도록 상단 요약을 바꿔 봅니다. 하단 탭의 순서와 이름은 유지하고, 기존 사용자가 주문 내역까지 더 쉽게 가는지 확인합니다.
+
+- https://wondesignstudio.github.io/roots/DESIGN.md
 - https://wondesignstudio.github.io/roots/policy.json
 - https://wondesignstudio.github.io/roots/tokens.json
 - https://wondesignstudio.github.io/roots/tokens.css

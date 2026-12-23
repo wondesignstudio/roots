@@ -349,7 +349,21 @@ for (const path of [
   hash.update(path).update("\0").update(read(path)).update("\0");
 }
 const revision = hash.digest("hex").slice(0, 16);
+// Keep the web guide and AI handoff aligned with the authored design notes.
+const section = read("DESIGN.md", "utf8")
+  .split(/^## /m)
+  .find((part) => part.startsWith("화면을 덜어내는 7가지 원칙"));
+if (!section) throw Error("Missing design principles");
+const [intro, ...entries] = section.trim().split(/^### /m);
+const [heading, summary] = intro.trim().split(/\n\n/);
+const rules = entries.map((entry) => {
+  const [title, example] = entry.trim().split(/\n\n/);
+  return { title, example };
+});
+if (rules.length !== 7 || rules.some((rule) => !rule.title || !rule.example))
+  throw Error("Incomplete design principles");
 save("registry", {
+  principles: { heading, summary, rules },
   version,
   revision,
   install:

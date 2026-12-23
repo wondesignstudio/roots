@@ -34,6 +34,7 @@ export type Item = {
 };
 export const items = registry.components as unknown as Item[];
 export const coverage = registry.coverage;
+export const principles = registry.principles;
 export const categories = [...coverage.categories, "Roots"];
 export const categoryNames: Record<string, string> = {
   Actions: "동작",

@@ -39,7 +39,7 @@ import "../kit/style.css";
 import "../kit/patterns.css";
 import "../kit/extras.css";
 import "../kit/metrics.css";
-import { SideNavigation } from "../kit";
+import { Accordion, SideNavigation, Stack } from "../kit";
 import "./site.css";
 import { GuideRail, DesignGuide } from "./ComponentGuide";
 import { Foundations, FoundationLinks, chapters } from "./Foundations";
@@ -56,6 +56,7 @@ import {
   categories,
   categoryNames,
   coverage,
+  principles,
   type Item,
 } from "./data";
 import { Sample } from "./Samples";
@@ -935,7 +936,7 @@ const aiUrl =
   "https://raw.githubusercontent.com/wondesignstudio/roots/main/public/llms-full.txt";
 const brief =
   aiUrl +
-  "\n\n이 문서의 Roots 컴포넌트와 토큰으로 요청한 화면을 만들어 줘. 프로젝트의 기존 브랜드와 동작을 유지하고, 모바일과 데스크톱에서 확인해 줘.";
+  "\n\n이 문서의 Roots 컴포넌트와 토큰으로 요청한 화면을 만들어 줘. 기존 브랜드와 동작을 유지해 줘. 사용자가 결정할 일을 먼저 정하고 화면을 덜어내는 7가지 원칙으로 검토해 줘. 모바일과 데스크톱에서 필수 정보와 다음 행동이 바로 보이는지 확인해 줘.";
 function GuideActions() {
   const notify = useContext(Feedback);
   const [manual, setManual] = useState(false);
@@ -1031,6 +1032,7 @@ function Guide({ ai }: { ai: boolean }) {
               "policy.json",
               "registry.json",
               "tokens.json",
+              "DESIGN.md",
               "HANDOFF.md",
               "WEB-COVERAGE.md",
               "AGENTS.md",
@@ -1054,6 +1056,17 @@ function Guide({ ai }: { ai: boolean }) {
             Roots는 작은 요소를 조합해 제품 화면을 만드는 공용 디자인
             시스템입니다.
           </p>
+          <section aria-labelledby="principles-heading">
+            <h2 id="principles-heading">{principles.heading}</h2>
+            <p>{principles.summary}</p>
+            <Stack direction="column" gap={8}>
+              {principles.rules.map(({ title, example }, index) => (
+                <Accordion key={title} title={title} defaultOpen={index === 0}>
+                  <p>{example}</p>
+                </Accordion>
+              ))}
+            </Stack>
+          </section>
           <h2>하나의 화면이 만들어지는 과정</h2>
           {[
             "Switch",

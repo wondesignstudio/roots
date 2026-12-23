@@ -14,9 +14,13 @@ const base =
 const expected =
   "https://raw.githubusercontent.com/wondesignstudio/roots/main/public/llms-full.txt";
 const read = (name) => readFileSync("public/" + name);
-const { components, version } = JSON.parse(read("registry.json"));
+const { components, version, principles } = JSON.parse(read("registry.json"));
 const full = read("llms-full.txt").toString();
 for (const c of components) assert.ok(full.includes(c.example), c.name);
+assert.equal(principles.rules.length, 7);
+for (const { title, example } of principles.rules) {
+  assert.ok(full.includes(title) && full.includes(example), title);
+}
 mkdirSync("qa", { recursive: true });
 try {
   for (const engine of [chromium, webkit]) {
@@ -30,6 +34,22 @@ try {
       const errors = [];
       p.on("pageerror", (e) => errors.push(String(e)));
       p.setDefaultTimeout(12000);
+      await p.setViewportSize({ width: 320, height: 880 });
+      await p.goto(base + "#/start");
+      const section = p.getByRole("region", { name: principles.heading });
+      await section.waitFor();
+      for (const { title, example } of principles.rules) {
+        const toggle = section.getByRole("button", { name: title });
+        if ((await toggle.getAttribute("aria-expanded")) === "false")
+          await toggle.press("Enter");
+        assert.equal(await toggle.getAttribute("aria-expanded"), "true");
+        await section.getByText(example, { exact: true }).waitFor();
+      }
+      assert.ok(
+        await p.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
       await p.goto(base + "#/guide");
       const copy = p.getByRole("button", { name: "AI용 링크 복사" });
       await copy.waitFor();
@@ -85,6 +105,7 @@ try {
             "tokens.json",
             "policy.json",
             "AGENTS.md",
+            "DESIGN.md",
             "HANDOFF.md",
             "WEB-COVERAGE.md",
           ])

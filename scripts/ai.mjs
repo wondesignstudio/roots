@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-const { version, components, install } = JSON.parse(
+const { version, components, install, principles } = JSON.parse(
   readFileSync("public/registry.json"),
 );
 const url = "https://wondesignstudio.github.io/roots/";
@@ -16,7 +16,14 @@ const lines = [
   "Start from the closest screen or component below. Each Markdown file includes its React example, usage, dependencies and accessibility notes. Read the installed lib/*.d.ts for actual props. Registry controls are demo values. Replace sample storage, uploads and handlers with product logic.",
   "Use Stack or approved spacing tokens. For nested rounded rectangles sharing an edge inset use tokens.corners. Inner radius is max(0, outer radius minus total inset), including the border. Standalone thumbnails use 12px, card thumbnails 8px. Avoid fractional lengths, negative spacing, inline styles and !important. Use near-black, low-saturation navy and cool gray UI roles (never pure black, including shadows and scrims), shared motion and reduced motion. Use info, success, warning and danger with their matching Soft surface and Line border for feedback. Pair color with explicit text. Preserve keyboard focus. Check mobile, desktop and error states. Run npx --no-install roots-check src on the adopted paths.",
   "",
+  "## " + principles.heading,
+  principles.summary,
+  ...principles.rules.map(
+    ({ title, example }) => "- **" + title + "** " + example,
+  ),
+  "",
   ...[
+    "DESIGN.md",
     "policy.json",
     "tokens.json",
     "tokens.css",
